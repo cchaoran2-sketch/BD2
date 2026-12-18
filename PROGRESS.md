@@ -59,7 +59,7 @@
 
 ## 5. 待实测 / 待确认事项
 
-测试方法见 `research/ingame-test/游戏内测试方案.md`（2026-12-17 合并版，含回传记录表）。截至整理时，本地文件中**没有**记录这些测试的结果或裁定。
+测试方法见 `research/ingame-test/待确认事项与测试方案.md`（2026-12-18，含回传记录表）。截至整理时，本地文件中**没有**记录这些测试的结果或裁定。
 
 ### 5.1 阶段 02 伤害争议
 | 编号 | 议题 |
@@ -162,7 +162,7 @@
 ### 7.7 实测与原始快照
 | 路径 | 说明 |
 |---|---|
-| `research/ingame-test/游戏内测试方案.md` | 游戏内测试方案（测试 1–11 及可选 R43），回传记录表 |
+| `research/ingame-test/待确认事项与测试方案.md` | 待确认事项与测试方案（测试 1–11 及可选 R43），回传记录表 |
 | `research/snapshots/character-skills.json` / `.csv` | **原始快照**（2026-12-16，88 角色、193 服装、4 召唤物），已被阶段 03 角色库取代，仅供追溯 |
 | `research/snapshots/combat-logic.md` | **原始快照**：早期战斗逻辑参考（2026-12-16），已被阶段 01 知识库取代，仅供追溯 |
 
@@ -190,4 +190,4 @@
 2. 规则：`research/stage01/knowledge-base.md`；伤害：`research/stage02/damage-model.md`。
 3. 角色数据：`data/heroes_data.json`（字段见 `research/stage03/schema.md`，缺口见 `research/stage03/gaps.md`）；装备：`data/equipment_data.json`。
 4. 玩法：`research/stage04/`；工具：`research/stage06/README.md` 与 `interface-spec.md`。
-5. 待裁定事项：`research/ingame-test/游戏内测试方案.md` 与各阶段 gaps 文件。
+5. 待裁定事项：`research/ingame-test/待确认事项与测试方案.md` 与各阶段 gaps 文件。
