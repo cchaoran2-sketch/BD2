@@ -1,0 +1,1352 @@
+{
+  "method": "仅根据 BD2DB 结构化 effects 与技能效果函数归纳，不写攻略式推荐，不默认账号持有",
+  "by_tag": {
+    "提供护盾或能量防卫": [
+      {
+        "character_cn": "拉德尔",
+        "costume_cn": "暗黑骑士",
+        "costume_id": "Lathel_4",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "鲁",
+        "costume_cn": "小红帽",
+        "costume_id": "Rou_2",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "席比雅",
+        "costume_cn": "沙漠之花",
+        "costume_id": "Sylvia_1",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "席比雅",
+        "costume_cn": "海军队长",
+        "costume_id": "Sylvia_3",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "赛尔",
+        "costume_cn": "恶魔之女",
+        "costume_id": "Seir_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "赛尔",
+        "costume_cn": "B级偶像",
+        "costume_id": "Seir_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "赛尔",
+        "costume_cn": "新进员工",
+        "costume_id": "Seir_3",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "莱克莉斯",
+        "costume_cn": "杀人娃娃",
+        "costume_id": "Lecliss_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "莱克莉斯",
+        "costume_cn": "机械人女王",
+        "costume_id": "Lecliss_2",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "海伦娜",
+        "costume_cn": "顶尖偶像",
+        "costume_id": "Helena_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "海伦娜",
+        "costume_cn": "客栈晴晖",
+        "costume_id": "Helena_3",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "安洁莉卡",
+        "costume_cn": "泳池派对",
+        "costume_id": "Angelica_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "安洁莉卡",
+        "costume_cn": "霓虹救星",
+        "costume_id": "Angelica_3",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "安洁莉卡",
+        "costume_cn": "堕落之星",
+        "costume_id": "Angelica_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "克蕾西亚",
+        "costume_cn": "爱丽丝",
+        "costume_id": "Glacia_1",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "克蕾西亚",
+        "costume_cn": "纪律部",
+        "costume_id": "Glacia_2",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "黛安娜",
+        "costume_cn": "反乌托邦",
+        "costume_id": "Diana_2",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "黛安娜",
+        "costume_cn": "魔法匠心",
+        "costume_id": "Diana_3",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "纳罗达斯",
+        "costume_cn": "无名道士",
+        "costume_id": "Nartas_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "格兰希特",
+        "costume_cn": "回归偶像",
+        "costume_id": "Granhildr_2",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "纯白祝福",
+        "costume_id": "Refithea_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "贪婪之星",
+        "costume_id": "Refithea_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "墨菲亚",
+        "costume_cn": "海滨度假",
+        "costume_id": "Morpeah_1",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "哥布林杀手",
+        "costume_cn": "小鬼杀手",
+        "costume_id": "GoblinSlayer_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "马莫尼勒",
+        "costume_cn": "奇迹海洋",
+        "costume_id": "Mamonir_2",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "马莫尼勒",
+        "costume_cn": "奇迹圣诞",
+        "costume_id": "Mamonir_3",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "阿奇拉",
+        "costume_cn": "战场猛兽",
+        "costume_id": "Aquila_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "莉西安",
+        "costume_cn": "流浪神职者",
+        "costume_id": "Lisianne_1",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "杰登",
+        "costume_cn": "美少女信奉者",
+        "costume_id": "Jayden_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "卡森",
+        "costume_cn": "佣兵骑士",
+        "costume_id": "Carlson_1",
+        "attack_type": "物理",
+        "element": "水"
+      }
+    ],
+    "回复或调整SP": [
+      {
+        "character_cn": "悠丝缇亚",
+        "costume_cn": "泳池派对",
+        "costume_id": "Justia_5",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "奥尔施塔因",
+        "costume_cn": "魔物学家",
+        "costume_id": "Olstein_1",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "伊柯利普斯",
+        "costume_cn": "空间魔女",
+        "costume_id": "Eclipse_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "伊柯利普斯",
+        "costume_cn": "恶梦兔女郎",
+        "costume_id": "Eclipse_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "泰瑞丝",
+        "costume_cn": "毁灭天使",
+        "costume_id": "Teresse_1",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "赛尔",
+        "costume_cn": "B级偶像",
+        "costume_id": "Seir_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "拉菲娜",
+        "costume_cn": "钢铁引擎",
+        "costume_id": "Rafina_1",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "爱丽洁",
+        "costume_cn": "代号O",
+        "costume_id": "Elise_2",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "海伦娜",
+        "costume_cn": "顶尖偶像",
+        "costume_id": "Helena_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "贪婪之星",
+        "costume_id": "Refithea_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "水上精灵",
+        "costume_id": "Refithea_3",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "贝那卡",
+        "costume_cn": "折桂之姿",
+        "costume_id": "Venaka_3",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "神圣悠丝缇亚",
+        "costume_cn": "纯白圣诞",
+        "costume_id": "SacredJustia_2",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "米卡艾拉",
+        "costume_cn": "签名女王",
+        "costume_id": "Michaela_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "黎维塔",
+        "costume_cn": "暗黑圣女",
+        "costume_id": "Liberta_2",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "哥布林杀手",
+        "costume_cn": "小鬼杀手",
+        "costume_id": "GoblinSlayer_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "奥利维耶",
+        "costume_cn": "堕落之翼",
+        "costume_id": "Olivier_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "奥利维耶",
+        "costume_cn": "信实之翼",
+        "costume_id": "Olivier_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "提尔",
+        "costume_cn": "星光守护者",
+        "costume_id": "Tyr_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "提尔",
+        "costume_cn": "澄心无邪兔女郎",
+        "costume_id": "Tyr_2",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "葛拉娜德",
+        "costume_cn": "葛洛堤的女王",
+        "costume_id": "Granadair_1",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "维尔尼",
+        "costume_cn": "侠盗少女",
+        "costume_id": "Bernie_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "蕾拉",
+        "costume_cn": "创造铁砧",
+        "costume_id": "Layla_1",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "卢克雷齐亚",
+        "costume_cn": "诱惑之翼",
+        "costume_id": "Lucrezia_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "克莱",
+        "costume_cn": "粗暴学生",
+        "costume_id": "Kry_2",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "安德鲁",
+        "costume_cn": "忠直管家",
+        "costume_id": "Andrew_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "弗雷德",
+        "costume_cn": "卢戈卫队",
+        "costume_id": "Fred_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "艾玛",
+        "costume_cn": "校园女王",
+        "costume_id": "Emma_2",
+        "attack_type": "物理",
+        "element": "光"
+      }
+    ],
+    "提供致命相关增益": [
+      {
+        "character_cn": "拉德尔",
+        "costume_cn": "泳池派对",
+        "costume_id": "Lathel_6",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "格雷",
+        "costume_cn": "泳池派对",
+        "costume_id": "Gray_4",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "鲁",
+        "costume_cn": "小红帽",
+        "costume_id": "Rou_2",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "鲁",
+        "costume_cn": "流浪猫",
+        "costume_id": "Rou_4",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "席比雅",
+        "costume_cn": "比基尼特工",
+        "costume_id": "Sylvia_4",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "安娜塔西亚",
+        "costume_cn": "和善女仆",
+        "costume_id": "Anastasia_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "安娜塔西亚",
+        "costume_cn": "热火涂鸦",
+        "costume_id": "Anastasia_2",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "海伦娜",
+        "costume_cn": "B级偶像",
+        "costume_id": "Helena_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "黛安娜",
+        "costume_cn": "未知探究者",
+        "costume_id": "Diana_1",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "尤里",
+        "costume_cn": "回归偶像",
+        "costume_id": "Yuri_2",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "格兰希特",
+        "costume_cn": "战地医疗兵",
+        "costume_id": "Granhildr_4",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "贪婪之星",
+        "costume_id": "Refithea_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "贝那卡",
+        "costume_cn": "折桂之姿",
+        "costume_id": "Venaka_3",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "内布利斯",
+        "costume_cn": "迷宫的门卫",
+        "costume_id": "Nebris_2",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "米卡艾拉",
+        "costume_cn": "神圣者",
+        "costume_id": "Michaela_3",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "黎维塔",
+        "costume_cn": "暗黑圣女",
+        "costume_id": "Liberta_2",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "黎维塔",
+        "costume_cn": "奇迹玫瑰",
+        "costume_id": "Liberta_3",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "妖精弓手",
+        "costume_cn": "星风之女",
+        "costume_id": "HighElfArcher_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "马莫尼勒",
+        "costume_cn": "玄夜",
+        "costume_id": "Mamonir_1",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "厄尔比斯",
+        "costume_cn": "救赎之手",
+        "costume_id": "Elpis_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "阿里内斯",
+        "costume_cn": "活力祭司",
+        "costume_id": "Arines_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "艾玛",
+        "costume_cn": "麻烦问题儿童",
+        "costume_id": "Emma_1",
+        "attack_type": "物理",
+        "element": "光"
+      }
+    ],
+    "提供攻击增益": [
+      {
+        "character_cn": "拉德尔",
+        "costume_cn": "草药猎人",
+        "costume_id": "Lathel_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "拉德尔",
+        "costume_cn": "孤独生还者",
+        "costume_id": "Lathel_2",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "拉德尔",
+        "costume_cn": "复仇的誓言",
+        "costume_id": "Lathel_5",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "拉德尔",
+        "costume_cn": "霍尔蒙克斯",
+        "costume_id": "Lathel_3",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "悠丝缇亚",
+        "costume_cn": "泳池派对",
+        "costume_id": "Justia_5",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "席比雅",
+        "costume_cn": "剑后",
+        "costume_id": "Sylvia_2",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "露比雅",
+        "costume_cn": "女仆代号C",
+        "costume_id": "Rubia_3",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "泰瑞丝",
+        "costume_cn": "保健部",
+        "costume_id": "Teresse_2",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "艾尼尔",
+        "costume_cn": "夜色流影兔女郎",
+        "costume_id": "Eleaneer_3",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "班塔纳",
+        "costume_cn": "回归偶像",
+        "costume_id": "Ventana_2",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "尤里",
+        "costume_cn": "白雷",
+        "costume_id": "Yuri_1",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "内布利斯",
+        "costume_cn": "松散的救生员",
+        "costume_id": "Nebris_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "神圣悠丝缇亚",
+        "costume_cn": "纯白圣诞",
+        "costume_id": "SacredJustia_2",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "卢班希亚",
+        "costume_cn": "海洋先锋",
+        "costume_id": "Luvencia_3",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "黎维塔",
+        "costume_cn": "暗黑圣女",
+        "costume_id": "Liberta_2",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "斑鸠",
+        "costume_cn": "纯净之焰",
+        "costume_id": "Ikaruga_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "阿奇拉",
+        "costume_cn": "战场猛兽",
+        "costume_id": "Aquila_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "莎美",
+        "costume_cn": "和善学生",
+        "costume_id": "Samay_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "阿里内斯",
+        "costume_cn": "活力祭司",
+        "costume_id": "Arines_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "艾玛",
+        "costume_cn": "麻烦问题儿童",
+        "costume_id": "Emma_1",
+        "attack_type": "物理",
+        "element": "光"
+      }
+    ],
+    "施加脆弱/易伤": [
+      {
+        "character_cn": "露比雅",
+        "costume_cn": "女仆比基尼",
+        "costume_id": "Rubia_4",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "西利亚",
+        "costume_cn": "大魔女后裔",
+        "costume_id": "Celia_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "拉菲娜",
+        "costume_cn": "游戏社",
+        "costume_id": "Rafina_3",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "艾尼尔",
+        "costume_cn": "夜色流影兔女郎",
+        "costume_id": "Eleaneer_3",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "班塔纳",
+        "costume_cn": "温泉修行者",
+        "costume_id": "Ventana_3",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "杰尼斯",
+        "costume_cn": "罗宾汉",
+        "costume_id": "Zenith_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "艾莉丝",
+        "costume_cn": "只属于你的猫咪",
+        "costume_id": "Eris_2",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "贝那卡",
+        "costume_cn": "风之舞姬",
+        "costume_id": "Venaka_2",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "莱维亚",
+        "costume_cn": "田径社社长",
+        "costume_id": "Levia_1",
+        "attack_type": "魔法",
+        "element": "火"
+      },
+      {
+        "character_cn": "莱维亚",
+        "costume_cn": "猜忌之夜",
+        "costume_id": "Levia_2",
+        "attack_type": "魔法",
+        "element": "火"
+      },
+      {
+        "character_cn": "墨菲亚",
+        "costume_cn": "使徒",
+        "costume_id": "Morpeah_3",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "布莱德",
+        "costume_cn": "小公主",
+        "costume_id": "Blade_2",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "女神官",
+        "costume_cn": "地母神的祭司",
+        "costume_id": "Priestess_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "索尼娅",
+        "costume_cn": "潜藏的梦",
+        "costume_id": "Sonya_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "马莫尼勒",
+        "costume_cn": "奇迹海洋",
+        "costume_id": "Mamonir_2",
+        "attack_type": "魔法",
+        "element": "水"
+      }
+    ],
+    "降低防御或魔抗": [
+      {
+        "character_cn": "莎赫拉查德",
+        "costume_cn": "魔法学校教授",
+        "costume_id": "Scheherazade_2",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "格雷",
+        "costume_cn": "B级老板",
+        "costume_id": "Gray_2",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "鲁",
+        "costume_cn": "自然之爪",
+        "costume_id": "Rou_3",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "露比雅",
+        "costume_cn": "大海女帝",
+        "costume_id": "Rubia_2",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "伊柯利普斯",
+        "costume_cn": "恶梦兔女郎",
+        "costume_id": "Eclipse_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "西利亚",
+        "costume_cn": "诅咒之星",
+        "costume_id": "Celia_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "西利亚",
+        "costume_cn": "大魔女后裔",
+        "costume_id": "Celia_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "拉菲娜",
+        "costume_cn": "代号A",
+        "costume_id": "Rafina_2",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "爱丽洁",
+        "costume_cn": "可爱小姐",
+        "costume_id": "Elise_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "艾尼尔",
+        "costume_cn": "B级偶像",
+        "costume_id": "Eleaneer_2",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "贝那卡",
+        "costume_cn": "DJ",
+        "costume_id": "Venaka_1",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "帕莱特",
+        "costume_cn": "奇迹紫罗兰",
+        "costume_id": "Palette_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "莎美",
+        "costume_cn": "深情解放者",
+        "costume_id": "Samay_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "克莱",
+        "costume_cn": "解放掠夺者",
+        "costume_id": "Kry_1",
+        "attack_type": "物理",
+        "element": "暗"
+      }
+    ],
+    "提供魔法力增益": [
+      {
+        "character_cn": "伊柯利普斯",
+        "costume_cn": "梦中的新娘",
+        "costume_id": "Eclipse_4",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "泰瑞丝",
+        "costume_cn": "保健部",
+        "costume_id": "Teresse_2",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "海伦娜",
+        "costume_cn": "B级偶像",
+        "costume_id": "Helena_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "艾尼尔",
+        "costume_cn": "夜色流影兔女郎",
+        "costume_id": "Eleaneer_3",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "罗安",
+        "costume_cn": "田径社社员",
+        "costume_id": "Loen_2",
+        "attack_type": "魔法",
+        "element": "火"
+      },
+      {
+        "character_cn": "贝那卡",
+        "costume_cn": "DJ",
+        "costume_id": "Venaka_1",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "米卡艾拉",
+        "costume_cn": "海滨正义",
+        "costume_id": "Michaela_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "奥利维耶",
+        "costume_cn": "使徒",
+        "costume_id": "Olivier_3",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "奥利维耶",
+        "costume_cn": "传奇退役",
+        "costume_id": "Olivier_4",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "葛拉娜德",
+        "costume_cn": "葛洛堤的女王",
+        "costume_id": "Granadair_1",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "莎美",
+        "costume_cn": "和善学生",
+        "costume_id": "Samay_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "厄尔比斯",
+        "costume_cn": "救赎之手",
+        "costume_id": "Elpis_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      }
+    ],
+    "治疗": [
+      {
+        "character_cn": "悠丝缇亚",
+        "costume_cn": "血之贪食者",
+        "costume_id": "Justia_3",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "伊柯利普斯",
+        "costume_cn": "空间魔女",
+        "costume_id": "Eclipse_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "泰瑞丝",
+        "costume_cn": "保健部",
+        "costume_id": "Teresse_2",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "赛尔",
+        "costume_cn": "恶魔之女",
+        "costume_id": "Seir_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "海伦娜",
+        "costume_cn": "B级偶像",
+        "costume_id": "Helena_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "黎维塔",
+        "costume_cn": "温泉管理员",
+        "costume_id": "Liberta_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "莉西安",
+        "costume_cn": "流浪神职者",
+        "costume_id": "Lisianne_1",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "莎美",
+        "costume_cn": "和善学生",
+        "costume_id": "Samay_2",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "杰登",
+        "costume_cn": "美少女信奉者",
+        "costume_id": "Jayden_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "安德鲁",
+        "costume_cn": "忠直管家",
+        "costume_id": "Andrew_1",
+        "attack_type": "物理",
+        "element": "火"
+      },
+      {
+        "character_cn": "茱莉",
+        "costume_cn": "恢复师",
+        "costume_id": "Julie_1",
+        "attack_type": "魔法",
+        "element": "風"
+      }
+    ],
+    "提供属性伤害增益": [
+      {
+        "character_cn": "悠丝缇亚",
+        "costume_cn": "血之贪食者",
+        "costume_id": "Justia_3",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "安洁莉卡",
+        "costume_cn": "堕落之星",
+        "costume_id": "Angelica_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "班塔纳",
+        "costume_cn": "白雪公主",
+        "costume_id": "Ventana_1",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "黛安娜",
+        "costume_cn": "未知探究者",
+        "costume_id": "Diana_1",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "纯白祝福",
+        "costume_id": "Refithea_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "水上精灵",
+        "costume_id": "Refithea_3",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "内布利斯",
+        "costume_cn": "松散的救生员",
+        "costume_id": "Nebris_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "威廉明娜",
+        "costume_cn": "银雪凝光女王",
+        "costume_id": "Wilhelmina_3",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "阿奇拉",
+        "costume_cn": "被封印的欲望",
+        "costume_id": "Aquila_2",
+        "attack_type": "物理",
+        "element": "火"
+      }
+    ],
+    "连锁铺垫或连锁增伤": [
+      {
+        "character_cn": "莎赫拉查德",
+        "costume_cn": "泳池派对",
+        "costume_id": "Scheherazade_4",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "西利亚",
+        "costume_cn": "化妆舞会兔女郎",
+        "costume_id": "Celia_3",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "拉菲娜",
+        "costume_cn": "钢铁引擎",
+        "costume_id": "Rafina_1",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "艾尼尔",
+        "costume_cn": "穿透魔弓",
+        "costume_id": "Eleaneer_1",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "克蕾西亚",
+        "costume_cn": "天守传人",
+        "costume_id": "Glacia_3",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "纯白祝福",
+        "costume_id": "Refithea_2",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "卢班希亚",
+        "costume_cn": "海洋先锋",
+        "costume_id": "Luvencia_3",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "威廉明娜",
+        "costume_cn": "水上乐园女王",
+        "costume_id": "Wilhelmina_2",
+        "attack_type": "物理",
+        "element": "水"
+      },
+      {
+        "character_cn": "内肯达莉亚",
+        "costume_cn": "白缕轻缠木乃伊",
+        "costume_id": "Nekyndalia_2",
+        "attack_type": "魔法",
+        "element": "風"
+      }
+    ],
+    "挑衅": [
+      {
+        "character_cn": "赛尔",
+        "costume_cn": "恶魔之女",
+        "costume_id": "Seir_1",
+        "attack_type": "魔法",
+        "element": "暗"
+      },
+      {
+        "character_cn": "莱克莉斯",
+        "costume_cn": "杀人娃娃",
+        "costume_id": "Lecliss_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "克蕾西亚",
+        "costume_cn": "爱丽丝",
+        "costume_id": "Glacia_1",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "格兰希特",
+        "costume_cn": "回归偶像",
+        "costume_id": "Granhildr_2",
+        "attack_type": "物理",
+        "element": "光"
+      },
+      {
+        "character_cn": "安德鲁",
+        "costume_cn": "专家",
+        "costume_id": "Andrew_2",
+        "attack_type": "物理",
+        "element": "火"
+      }
+    ],
+    "领域或光环": [
+      {
+        "character_cn": "艾尼尔",
+        "costume_cn": "夜色流影兔女郎",
+        "costume_id": "Eleaneer_3",
+        "attack_type": "物理",
+        "element": "暗"
+      },
+      {
+        "character_cn": "黛安娜",
+        "costume_cn": "未知探究者",
+        "costume_id": "Diana_1",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "黛安娜",
+        "costume_cn": "反乌托邦",
+        "costume_id": "Diana_2",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "芮彼泰雅",
+        "costume_cn": "贪婪之星",
+        "costume_id": "Refithea_1",
+        "attack_type": "魔法",
+        "element": "光"
+      },
+      {
+        "character_cn": "奥利维耶",
+        "costume_cn": "传奇退役",
+        "costume_id": "Olivier_4",
+        "attack_type": "魔法",
+        "element": "光"
+      }
+    ],
+    "集中攻击": [
+      {
+        "character_cn": "杰尼斯",
+        "costume_cn": "罗宾汉",
+        "costume_id": "Zenith_1",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "杰尼斯",
+        "costume_cn": "水上守护者",
+        "costume_id": "Zenith_2",
+        "attack_type": "物理",
+        "element": "風"
+      },
+      {
+        "character_cn": "墨菲亚",
+        "costume_cn": "使徒",
+        "costume_id": "Morpeah_3",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "莉兹内",
+        "costume_cn": "小猎人",
+        "costume_id": "Rigenette_1",
+        "attack_type": "物理",
+        "element": "風"
+      }
+    ],
+    "召唤": [
+      {
+        "character_cn": "黛安娜",
+        "costume_cn": "魔法匠心",
+        "costume_id": "Diana_3",
+        "attack_type": "魔法",
+        "element": "風"
+      },
+      {
+        "character_cn": "墨菲亚",
+        "costume_cn": "海滨度假",
+        "costume_id": "Morpeah_1",
+        "attack_type": "魔法",
+        "element": "水"
+      },
+      {
+        "character_cn": "墨菲亚",
+        "costume_cn": "白日梦兔女郎",
+        "costume_id": "Morpeah_2",
+        "attack_type": "魔法",
+        "element": "水"
+      }
+    ]
+  },
+  "beneficiary_hints": {
+    "提供攻击增益": "主要受益：物理输出（缩放 ATK）",
+    "提供魔法力增益": "主要受益：魔法输出（缩放 MATK）",
+    "提供致命相关增益": "受益：依赖致命的输出",
+    "提供属性伤害增益": "受益：属性克制时的输出",
+    "施加脆弱/易伤": "受益：全队对该目标的对应伤害类型",
+    "降低防御或魔抗": "受益：对应物理或魔法输出",
+    "回复或调整SP": "受益：同队高耗 SP 技能循环",
+    "连锁铺垫或连锁增伤": "受益：多段/后手输出"
+  }
+}

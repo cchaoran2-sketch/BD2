@@ -1,0 +1,444 @@
+{
+  "meta": {
+    "title": "Brown Dust 2 Damage Model",
+    "stage": "02",
+    "date": "2026-12-16",
+    "timezone": "Asia/Shanghai",
+    "statusLegend": {
+      "verified": "资料层面确认（本阶段无游戏内实测）",
+      "community": "社区推导",
+      "unverified": "待验证或来源冲突"
+    },
+    "notes": [
+      "Physical and magic share the same multiplier structure.",
+      "Do not treat unverified items as deterministic inputs for ranking claims.",
+      "Rounding mode should be a switchable parameter until measured."
+    ]
+  },
+  "formula": {
+    "standardDirectHit": {
+      "expression": "scaleStat * skillPct * atkBuffMult * critMult * chainMult * (1 + vuln + aug) * propertyOrResistMult * defenseMult * damageReductionMult * weakPointMult * modeMults",
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D03",
+        "D05",
+        "D06",
+        "D02"
+      ]
+    },
+    "physicalVsMagic": {
+      "sharedStructure": true,
+      "physical": {
+        "scale": "ATK",
+        "mitigation": "DEF",
+        "vulnSubtype": "physical"
+      },
+      "magic": {
+        "scale": "MATK",
+        "mitigation": "MRES",
+        "vulnSubtype": "magic"
+      },
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D06",
+        "D02"
+      ]
+    }
+  },
+  "multipliers": [
+    {
+      "id": "scaleStat",
+      "name": "缩放属性",
+      "definition": "ATK or MATK (or HP/enemy ATK per skill text); HP used in damage capped at 50000; ATK/MATK calc cap 100000",
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D09"
+      ]
+    },
+    {
+      "id": "skillPct",
+      "name": "技能倍率",
+      "definition": "Per-hit coefficient from skill text; may be conditional",
+      "status": "verified",
+      "sources": [
+        "D01",
+        "skill text"
+      ]
+    },
+    {
+      "id": "atkBuffMult",
+      "name": "攻击%/魔法力%乘区",
+      "formula": "1 + sum(atkPctBuffs)*(1-pressure) - sum(atkPctDebuffs)",
+      "stacking": "additive within zone",
+      "pressureAffectsBuffs": true,
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D03"
+      ]
+    },
+    {
+      "id": "critMult",
+      "name": "致命乘区",
+      "formula": "1 + cdmg + sum(cdmgBuffs)*(1-pressure) - sum(cdmgDebuffs) + 6*max(0, critRate-1)",
+      "appliesOnlyOnCrit": true,
+      "critRateCapForRoll": 1,
+      "overflowCritRateToCdmg": {
+        "ratio": 6,
+        "affectedByPressure": false
+      },
+      "cdmgCap": 100,
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D06"
+      ]
+    },
+    {
+      "id": "chainMult",
+      "name": "连锁乘区",
+      "formula": "1 + (0.10 + increaseChainDmg) * chainsBeforeHit",
+      "chainCap": 100,
+      "resetsEndOfPlayerTurn": true,
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D09",
+        "stage01"
+      ]
+    },
+    {
+      "id": "vulnAugMult",
+      "name": "脆弱+增强乘区",
+      "formula": "1 + sum(applicableVulnerability) + sum(applicableAugmentation)",
+      "stacking": "vuln and aug additive together",
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D06",
+        "D02"
+      ]
+    },
+    {
+      "id": "propertyMult",
+      "name": "属性乘区",
+      "formula": "1 + propertyDmg + seasonPropertyBonus + sum(propertyDmgBuffs)*(1-pressure)",
+      "when": "attacker has elemental advantage",
+      "mutuallyExclusiveWith": "propertyResistMult",
+      "basePropertyDmgCommon": {
+        "value": 0.5,
+        "status": "community",
+        "sources": [
+          "D01"
+        ]
+      },
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D06",
+        "D10"
+      ]
+    },
+    {
+      "id": "propertyResistMult",
+      "name": "属性抵抗乘区",
+      "formula": "1 - targetPropertyResist",
+      "when": "attacker is disadvantaged",
+      "lightDarkResist": 0,
+      "defaultResistFireWaterWind": {
+        "ludens": 0.5,
+        "gamekeeMeasured2023": 0.25,
+        "status": "unverified",
+        "note": "冲突：Ludens 50% vs GameKee 实测 25%"
+      },
+      "status": "unverified",
+      "sources": [
+        "D06",
+        "D04",
+        "D01",
+        "D10"
+      ]
+    },
+    {
+      "id": "defenseMult",
+      "name": "防御乘区",
+      "formula": "1 - clamp(defOrMres + defBuffs*(1-pressure) - defDebuffs, 0, 0.90)",
+      "ignoredBy": [
+        "fixed",
+        "pure",
+        "consumed"
+      ],
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D06",
+        "D09"
+      ]
+    },
+    {
+      "id": "damageReductionMult",
+      "name": "减伤乘区",
+      "formula": "product over barriers of (1 - barrierPct)",
+      "stacking": "multiplicative across sources",
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D06"
+      ]
+    },
+    {
+      "id": "weakPointMult",
+      "name": "弱点乘区",
+      "formula": "1 + weakPointBonus",
+      "modes": [
+        "fiendHunter",
+        "guildRaid"
+      ],
+      "status": "verified",
+      "sources": [
+        "D01",
+        "D03"
+      ]
+    }
+  ],
+  "settlementOrder": {
+    "skillEffects": {
+      "description": "技能内效果大致按说明文字顺序；前置减防/脆弱可被后续段吃到",
+      "status": "verified",
+      "sources": [
+        "stage01",
+        "D06"
+      ]
+    },
+    "perHit": [
+      "scaleStat",
+      "atkBuffMult",
+      "skillPct",
+      "critMult_ifCrit",
+      "chainMult_usingChainsBeforeHit",
+      "vulnAugMult",
+      "propertyOrResistMult",
+      "defenseMult_unlessSpecial",
+      "damageReductionMult_unlessSpecial",
+      "weakPointAndModeMults",
+      "applyMinHitFloor",
+      "addChainsAfterHit"
+    ],
+    "multiHit": {
+      "description": "每段独立计算；段间连锁增加",
+      "status": "verified"
+    }
+  },
+  "rounding": {
+    "variants": [
+      {
+        "id": "botan_early_floor",
+        "steps": [
+          "floor(scaleStat * atkBuffMult)",
+          "floor(prev * skillPct)",
+          "multiply remaining factors",
+          "optional final floor",
+          "max(1, result)"
+        ],
+        "status": "community",
+        "sources": [
+          "D01"
+        ]
+      },
+      {
+        "id": "every_mul_floor",
+        "steps": [
+          "floor after every multiply/divide",
+          "order sensitive"
+        ],
+        "status": "community",
+        "sources": [
+          "D04",
+          "D05"
+        ]
+      }
+    ],
+    "recommendedForSimulator": "switchable parameter until measured",
+    "minDamage": {
+      "value": 1,
+      "status": "verified",
+      "sources": [
+        "D09",
+        "D01"
+      ]
+    }
+  },
+  "specialDamage": {
+    "normal": {
+      "crit": true,
+      "atkBuff": true,
+      "def": true,
+      "dr": true,
+      "vuln": true,
+      "aug": true,
+      "property": true,
+      "chain": true,
+      "energyGuard": "absorbs"
+    },
+    "fixed": {
+      "crit": false,
+      "atkBuff": true,
+      "def": false,
+      "dr": false,
+      "vuln": false,
+      "aug": true,
+      "property": true,
+      "chain": true,
+      "energyGuard": {
+        "ludensBotAn": "absorbs",
+        "kamigame": "ignored",
+        "status": "unverified"
+      },
+      "status": "community",
+      "sources": [
+        "D06",
+        "D07",
+        "D01"
+      ]
+    },
+    "pure": {
+      "crit": true,
+      "atkBuff": true,
+      "def": false,
+      "dr": false,
+      "vuln": false,
+      "aug": true,
+      "property": true,
+      "chain": true,
+      "energyGuard": "ignored",
+      "status": "community",
+      "sources": [
+        "D06",
+        "D07",
+        "D01"
+      ]
+    },
+    "consumed": {
+      "crit": false,
+      "def": false,
+      "dr": false,
+      "energyGuard": "ignored",
+      "status": "community",
+      "sources": [
+        "D01"
+      ],
+      "note": "资料少于 fixed/pure"
+    },
+    "dot": {
+      "crit": true,
+      "usesApplierStatsAtTick": true,
+      "addsChain": false,
+      "benefitsFromChain": {
+        "status": "unverified",
+        "sources": [
+          "bahamut advanced",
+          "D08"
+        ]
+      },
+      "status": "community",
+      "sources": [
+        "D05",
+        "bahamut",
+        "stage01"
+      ]
+    },
+    "collision": {
+      "atkBuff": false,
+      "def": true,
+      "vuln": true,
+      "aug": true,
+      "property": true,
+      "crit": true,
+      "chain": true,
+      "status": "community",
+      "sources": [
+        "D07"
+      ]
+    },
+    "knockbackFlat1": {
+      "flat": 1,
+      "ignoresBuffs": true,
+      "addsChainOnMainTarget": true,
+      "status": "verified",
+      "sources": [
+        "stage01"
+      ]
+    }
+  },
+  "caps": {
+    "atkMatk": 100000,
+    "hpInDamageFormula": 50000,
+    "critRateForRoll": 1,
+    "critDamage": 100,
+    "chains": 100,
+    "defMresReduction": 0.9
+  },
+  "openQuestions": [
+    {
+      "id": "Q1",
+      "topic": "属性抵抗默认值",
+      "options": [
+        "50% Ludens",
+        "25% GameKee 2023"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "Q2",
+      "topic": "逐步取整规则",
+      "options": [
+        "botan_early_floor",
+        "every_mul_floor"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "Q3",
+      "topic": "固定伤害 vs 能量防卫",
+      "options": [
+        "防卫可挡",
+        "固定无视防卫"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "Q4",
+      "topic": "DoT 是否吃当前连锁加伤",
+      "options": [
+        "吃",
+        "不吃"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "Q5",
+      "topic": "弱点必定致命阈值",
+      "options": [
+        ">=3",
+        ">3"
+      ],
+      "status": "unverified",
+      "note": "阶段01争议，用户思考中"
+    }
+  ],
+  "sources": {
+    "D01": "https://botan14xd.github.io/BD2-Overview/mechanics/damage-formula/",
+    "D02": "https://browndust2meta.com/guides/damage-buffs-chains/",
+    "D03": "https://forum.gamer.com.tw/C.php?bsn=76207&snA=4889",
+    "D04": "https://www.gamekee.com/zsca2/594688.html",
+    "D05": "https://www.gamekee.com/zsca2/629407.html",
+    "D06": "https://www.ludens.com.tw/browndust2-battle-system/",
+    "D07": "https://kamigame.jp/browndust2/page/341240984098596963.html",
+    "D08": "https://9000.jp/browndust2/gonglue/16005",
+    "D09": "https://www.gacha.gg/brown-dust-2/mechanics",
+    "D10": "https://browndust2.miraheze.org/wiki/Property"
+  }
+}

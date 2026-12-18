@@ -1,0 +1,598 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bd2.local/stage04/schema.json",
+  "title": "Brown Dust 2 Stage04 Play Mode Models",
+  "description": "统一契约：fiend_hunter 与 guild_raid 严格隔离。供 BD模拟求解 校验与对接。",
+  "type": "object",
+  "required": [
+    "meta",
+    "mode_contract",
+    "definitions",
+    "validation_rules"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "stage",
+        "generated",
+        "timezone",
+        "modes"
+      ],
+      "properties": {
+        "stage": {
+          "const": "04"
+        },
+        "generated": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fiend_hunter",
+              "guild_raid"
+            ]
+          }
+        },
+        "isolation_policy": {
+          "type": "string"
+        }
+      }
+    },
+    "mode_contract": {
+      "type": "object",
+      "required": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fiend_hunter": {
+          "$ref": "#/$defs/ModeModelDocument"
+        },
+        "guild_raid": {
+          "$ref": "#/$defs/ModeModelDocument"
+        }
+      }
+    },
+    "definitions": {
+      "type": "object",
+      "properties": {
+        "FiendHunterBossTemplate": {
+          "$ref": "#/$defs/FiendHunterBossTemplate"
+        },
+        "GuildRaidBossTemplate": {
+          "$ref": "#/$defs/GuildRaidBossTemplate"
+        },
+        "ConfigurableFlag": {
+          "$ref": "#/$defs/ConfigurableFlag"
+        },
+        "AnnotatedRule": {
+          "$ref": "#/$defs/AnnotatedRule"
+        }
+      }
+    },
+    "validation_rules": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "VerificationStatus": {
+      "type": "string",
+      "enum": [
+        "已验证",
+        "社区推导",
+        "待验证",
+        "用户确认"
+      ]
+    },
+    "AnnotatedRule": {
+      "type": "object",
+      "required": [
+        "statement",
+        "verification_status",
+        "source",
+        "version"
+      ],
+      "properties": {
+        "statement": {
+          "type": "string"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "version": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "ConfigurableFlag": {
+      "type": "object",
+      "required": [
+        "applies_to",
+        "description",
+        "options",
+        "default",
+        "verification_status",
+        "source",
+        "version"
+      ],
+      "properties": {
+        "applies_to": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fiend_hunter",
+              "guild_raid"
+            ]
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1
+        },
+        "default": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": "string"
+        },
+        "impact": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "ModeModelDocument": {
+      "type": "object",
+      "required": [
+        "meta",
+        "board_and_team",
+        "boss_structure",
+        "boss_skills_and_mechanics",
+        "scoring_and_rewards",
+        "configurable_flags",
+        "simulator_state_hooks"
+      ],
+      "properties": {
+        "meta": {
+          "type": "object",
+          "required": [
+            "mode_id",
+            "isolation"
+          ],
+          "properties": {
+            "mode_id": {
+              "enum": [
+                "fiend_hunter",
+                "guild_raid"
+              ]
+            },
+            "isolation": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "board_and_team": {
+          "type": "object"
+        },
+        "boss_structure": {
+          "type": "object"
+        },
+        "boss_skills_and_mechanics": {
+          "type": "object"
+        },
+        "scoring_and_rewards": {
+          "type": "object"
+        },
+        "lancelot": {
+          "type": "object",
+          "description": "仅 guild_raid 允许出现"
+        },
+        "poise": {
+          "description": "仅 fiend_hunter 语义（在 boss_skills_and_mechanics.poise）"
+        },
+        "configurable_flags": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ConfigurableFlag"
+          }
+        },
+        "simulator_state_hooks": {
+          "type": "object"
+        },
+        "boss_template_example_structure": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "BossTile": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "col": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "is_weak": {
+          "type": "boolean"
+        },
+        "weak_mult": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "is_head": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "SkillSelectionType": {
+      "type": "string",
+      "enum": [
+        "fixed_sequence",
+        "random_from_pool",
+        "conditional_trigger",
+        "overdrive_unlock"
+      ]
+    },
+    "FiendHunterBossTemplate": {
+      "type": "object",
+      "required": [
+        "boss_id",
+        "mode",
+        "grid",
+        "sp_rules",
+        "skills",
+        "sources",
+        "verification_status"
+      ],
+      "properties": {
+        "boss_id": {
+          "type": "string"
+        },
+        "mode": {
+          "const": "fiend_hunter"
+        },
+        "names": {
+          "type": "object"
+        },
+        "element": {
+          "type": "string"
+        },
+        "season": {
+          "type": "object"
+        },
+        "grid": {
+          "type": "object",
+          "required": [
+            "player",
+            "boss_tiles"
+          ],
+          "properties": {
+            "player": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "const": 3
+                },
+                "cols": {
+                  "const": 4
+                }
+              },
+              "required": [
+                "rows",
+                "cols"
+              ]
+            },
+            "boss_tiles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BossTile"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "sp_rules": {
+          "type": "object",
+          "required": [
+            "cap",
+            "start",
+            "per_turn"
+          ],
+          "properties": {
+            "cap": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "start": {},
+            "per_turn": {}
+          }
+        },
+        "skills": {
+          "type": "object",
+          "required": [
+            "basic"
+          ],
+          "properties": {
+            "basic": {
+              "type": "array",
+              "minItems": 1
+            },
+            "conditional": {
+              "type": "array"
+            }
+          }
+        },
+        "poise": {
+          "type": "object"
+        },
+        "immunities": {
+          "type": "array"
+        },
+        "teams_max": {
+          "const": 3
+        },
+        "units_per_team": {
+          "const": 5
+        },
+        "forbidden_fields": {
+          "description": "不得出现公会战专用字段",
+          "not": {
+            "required": [
+              "lancelot",
+              "borrow_support",
+              "overdrive_skills",
+              "invasion_defense"
+            ]
+          }
+        },
+        "sources": {
+          "type": "array"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus"
+        }
+      },
+      "additionalProperties": true
+    },
+    "GuildRaidBossTemplate": {
+      "type": "object",
+      "required": [
+        "boss_id",
+        "mode",
+        "grid",
+        "sp_rules",
+        "skills",
+        "sources",
+        "verification_status"
+      ],
+      "properties": {
+        "boss_id": {
+          "type": "string"
+        },
+        "mode": {
+          "const": "guild_raid"
+        },
+        "names": {
+          "type": "object"
+        },
+        "element": {
+          "type": "string"
+        },
+        "levels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "grid": {
+          "type": "object",
+          "required": [
+            "player",
+            "boss_tiles"
+          ],
+          "properties": {
+            "player": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "const": 5
+                },
+                "cols": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "rows",
+                "cols"
+              ]
+            },
+            "boss_tiles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BossTile"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "sp_rules": {
+          "type": "object",
+          "required": [
+            "cap",
+            "start",
+            "per_turn"
+          ],
+          "properties": {
+            "cap": {
+              "const": 30
+            },
+            "start": {},
+            "per_turn": {}
+          }
+        },
+        "skills": {
+          "type": "object",
+          "required": [
+            "basic"
+          ],
+          "properties": {
+            "basic": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "selection_type": {
+                    "$ref": "#/$defs/SkillSelectionType"
+                  },
+                  "ui_display": {
+                    "type": "string",
+                    "enum": [
+                      "random",
+                      "trigger",
+                      "fixed",
+                      "overdrive"
+                    ]
+                  }
+                }
+              }
+            },
+            "conditional": {
+              "type": "array"
+            },
+            "overdrive": {
+              "type": "array"
+            }
+          }
+        },
+        "lancelot_season_mods": {
+          "type": "object"
+        },
+        "teams_max": {
+          "const": 1
+        },
+        "units": {
+          "const": 7
+        },
+        "forbidden_fields": {
+          "description": "不得出现魔兽多队/Poise专用字段作为公会战必填",
+          "note": "poise 不是公会战标准机制"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "verification_status": {
+          "$ref": "#/$defs/VerificationStatus"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "validation_rules": {
+    "no_cross_mode_import": "模拟器加载 mode=X 时只能读取 X 的规则包与 BOSS 模板；禁止读取另一模式字段覆盖。",
+    "user_confirmed_locks": [
+      "weak_point fatal comparator must be '>' with value 3 (R63)",
+      "guild_raid skills must model selection_type random|trigger explicitly (R96)",
+      "fiend_hunter team switch must not reset boss skill pointer (R97)",
+      "same-turn gained SP unusable (R41)",
+      "SP overflow discarded (R45)"
+    ],
+    "stage02_pending_as_flags_only": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T7",
+      "T8"
+    ],
+    "required_deliverable_files": [
+      "schema.json",
+      "schema.md",
+      "fiend-hunter-model.json",
+      "fiend-hunter-model.md",
+      "guild-raid-model.json",
+      "guild-raid-model.md",
+      "sources.md",
+      "gaps.md",
+      "stage04-report.md"
+    ]
+  },
+  "mode_contract_snapshot": {
+    "fiend_hunter": {
+      "file": "fiend-hunter-model.json",
+      "mode_id": "fiend_hunter",
+      "grid": "3x4 / 5 per team / max 3 teams",
+      "sp_cap_default": 20,
+      "unique_mechanics": [
+        "poise/guard_down",
+        "multi_team_relay",
+        "field_domain_cross_team",
+        "final_basic_wipe",
+        "seasonal_sp_rules"
+      ]
+    },
+    "guild_raid": {
+      "file": "guild-raid-model.json",
+      "mode_id": "guild_raid",
+      "grid": "5x5 / 7 units / 1 team",
+      "sp_cap": 30,
+      "unique_mechanics": [
+        "lancelot",
+        "borrow_support",
+        "overdrive",
+        "break",
+        "skill_ui_random_or_trigger",
+        "scoring_turn_borrow_overkill"
+      ]
+    }
+  }
+}

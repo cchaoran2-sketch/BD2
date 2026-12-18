@@ -1,0 +1,924 @@
+{
+  "meta": {
+    "mode_id": "guild_raid",
+    "mode_names": {
+      "zh_cn": "公会战",
+      "zh_tw": "公會戰",
+      "en": "Guild Raid",
+      "ja": "ギルドレイド",
+      "ko": "길드 레이드"
+    },
+    "aliases_note": "阶段01称「工会战」，同义。",
+    "stage": "04",
+    "generated": "2026-12-17",
+    "timezone": "Asia/Shanghai",
+    "status": "提交审核",
+    "isolation": "严禁与 fiend_hunter 混用规则、字段语义或校验逻辑"
+  },
+  "schedule": {
+    "cycle": {
+      "statement": "约每4周，持续约1周。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn GR 2026-12",
+        "Miraheze"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "phases": {
+      "invasion_defense": {
+        "statement": "侵略防御战：常见记载为第1–3日，提升兰斯洛特。",
+        "verification_status": "社区推导",
+        "source": [
+          "DotGG 2025-04",
+          "神ゲー 2025-12"
+        ],
+        "version": "2025记载；2026需复核",
+        "notes": "BotAn 2026-12未展开；见gr_invasion_phase_enabled"
+      },
+      "boss_defense": {
+        "statement": "BOSS防卫战：5×5、7人、可反复挑战记最高分。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "Miraheze",
+          "神ゲー"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "settlement": {
+      "statement": "末日结算期后不可攻击（BotAn 15:00 UTC；Mira约重置前9小时）。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn",
+        "Miraheze"
+      ],
+      "version": "现行（2026-12）",
+      "notes": "绝对时刻略异，待复核"
+    }
+  },
+  "board_and_team": {
+    "player_grid": {
+      "rows": 5,
+      "cols": 5,
+      "max_units": 7,
+      "coordinate_convention": {
+        "statement": "5×5专用棋盘。",
+        "verification_status": "已验证",
+        "source": [
+          "R14",
+          "Mira",
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "reposition_each_player_turn": true,
+      "enemy_turn_reposition": {
+        "statement": "敌方回合前不能调整站位。",
+        "verification_status": "用户确认",
+        "source": [
+          "R04"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "boss_occupation": {
+      "occupies_tiles_on_5x5": true,
+      "tiles_knockback_immune": true,
+      "tiles_silence_immune": true,
+      "rule": {
+        "statement": "不能击退/沉默BOSS部位。",
+        "verification_status": "已验证",
+        "source": [
+          "R31",
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "teams": {
+      "max_teams": 1,
+      "units": 7,
+      "no_relay": {
+        "statement": "单队贯穿，无多队接力。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "borrow_support": {
+        "max_borrowed_in_battle": 2,
+        "daily_borrow_attempts": 3,
+        "attempt_consumed_on": "victory_only",
+        "score_penalty": {
+          "statement": "Support Bonus：0借+4，1借+3，2借+0。",
+          "verification_status": "已验证",
+          "source": [
+            "BotAn Scoring",
+            "Mira"
+          ],
+          "version": "现行（2026-12）"
+        },
+        "collection_buff_from_borrower": {
+          "statement": "收集加成按借用者。",
+          "verification_status": "已验证",
+          "source": [
+            "Mira"
+          ],
+          "version": "现行（2026-12）"
+        },
+        "practice_does_not_consume": true,
+        "replicate_code_no_borrow": {
+          "statement": "再现代码不支持借人。",
+          "verification_status": "已验证",
+          "source": [
+            "BotAn"
+          ],
+          "version": "现行（2026-12）"
+        }
+      }
+    },
+    "sp": {
+      "cap": {
+        "statement": "上限30。",
+        "verification_status": "已验证",
+        "source": [
+          "R46",
+          "Mira"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "start_sp": {
+        "statement": "开场SP来源不一（15/16等），按当期配置。",
+        "verification_status": "待验证",
+        "source": [
+          "R46",
+          "stage01-report"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "per_turn_recovery": {
+        "statement": "每回合回复来源不一（5/6等），按当期配置。",
+        "verification_status": "待验证",
+        "source": [
+          "R46"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "same_turn_gained_sp_unusable": {
+        "statement": "本回合回复不可同回使用。",
+        "verification_status": "用户确认",
+        "source": [
+          "R41"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "overflow_discarded": {
+        "statement": "超上限丢失。",
+        "verification_status": "用户确认",
+        "source": [
+          "R45"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "lancelot_skills_cost_0": true
+    },
+    "turns": {
+      "player_first": true,
+      "no_death_timer": {
+        "statement": "无死亡时间。",
+        "verification_status": "已验证",
+        "source": [
+          "R90"
+        ],
+        "version": "现行（2026-12）"
+      }
+    }
+  },
+  "boss_structure": {
+    "multi_part": {
+      "shared_hp_pool": {
+        "statement": "共享总血量；连锁按格。",
+        "verification_status": "社区推导",
+        "source": [
+          "BotAn",
+          "R58"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "levels": {
+        "statement": "15级可任选；只保留最佳。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "Mira"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "weak_points": {
+      "guaranteed_fatal": {
+        "statement": "弱点连锁>3后至敌方回合结束前全部位必定致命。",
+        "verification_status": "用户确认",
+        "source": [
+          "R63"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "threshold_comparator": ">",
+      "threshold_value": 3,
+      "applies_to_all_parts_once_triggered": true
+    },
+    "element_and_resist": {
+      "boss_element_per_season": true,
+      "may_be_non_elemental": {
+        "statement": "部分BOSS无属性。",
+        "verification_status": "社区推导",
+        "source": [
+          "DotGG 2025-04"
+        ],
+        "version": "现行（2026-12）"
+      }
+    }
+  },
+  "boss_skills_and_mechanics": {
+    "skill_types": {
+      "basic": {
+        "statement": "基本技能默认使用，可被条件/OD覆盖。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "conditional": {
+        "statement": "条件插入并推迟原排程；次数有限。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "overdrive": {
+        "statement": "HP阈值（常见约50%）解锁技能组。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "Mira"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "selection_display": {
+        "statement": "UI会显示技能是随机还是触发。",
+        "verification_status": "用户确认",
+        "source": [
+          "R96"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "schema_fields": {
+        "selection_type": [
+          "fixed_sequence",
+          "random_from_pool",
+          "conditional_trigger",
+          "overdrive_unlock"
+        ],
+        "ui_shows_random_or_trigger": true,
+        "observable_before_player_commit": {
+          "statement": "预约结果行动前可观察；属可观察随机。",
+          "verification_status": "社区推导",
+          "source": [
+            "stage01-report",
+            "DotGG"
+          ],
+          "version": "现行（2026-12）"
+        }
+      }
+    },
+    "break": {
+      "effect": {
+        "statement": "Break使BOSS跳过回合；BotAn称技能延后不跳过。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "R77 notes"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "conflicting_claim": {
+        "claim": "Mira/关键词：取消已预约技能",
+        "status": "待验证"
+      },
+      "sources_of_break": [
+        "Lancelot Redeeming Strike",
+        "某些条件技能"
+      ]
+    },
+    "overdrive": {
+      "typical_hp_threshold": 0.5,
+      "threshold_per_boss": true
+    },
+    "no_evade_boss_hits": true
+  },
+  "lancelot": {
+    "unique_to_guild_raid": true,
+    "occupies_party_slot": false,
+    "occupies_grid_tile": false,
+    "summon_once_per_battle": true,
+    "duration_turns": {
+      "statement": "充能后可召唤，持续6回合；召唤后倒计时不可暂停。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn",
+        "Mira",
+        "神ゲー"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "charge_gauge": {
+      "mira": {
+        "statement": "连锁+已损失HP。",
+        "verification_status": "已验证",
+        "source": [
+          "Mira"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "kamigame": {
+        "statement": "连锁+承伤。",
+        "verification_status": "社区推导",
+        "source": [
+          "神ゲー"
+        ],
+        "version": "现行（2026-12）",
+        "notes": "冲突见flag"
+      }
+    },
+    "stats_reference": {
+      "note": "Mira示例：物理无属性 HP15M ATK12000 其余0；侵略升级可改ATK。非全季常数。",
+      "verification_status": "社区推导",
+      "source": [
+        "Mira",
+        "DotGG"
+      ]
+    },
+    "skills": [
+      {
+        "id": "redeeming_strike",
+        "sp": 0,
+        "cooldown_turns": 7,
+        "summary": "ATK5000%纯粹物理；Break2T；Vulnerability200% 2T。",
+        "verification_status": "已验证",
+        "source": [
+          "Mira skill table"
+        ]
+      },
+      {
+        "id": "arondight_rush",
+        "sp": 0,
+        "cooldown_turns": 1,
+        "summary": "固定范围9hit，每次ATK800%物理。",
+        "verification_status": "已验证",
+        "source": [
+          "Mira",
+          "BotAn"
+        ]
+      },
+      {
+        "id": "radiant_combat_mastery",
+        "sp": 0,
+        "cooldown_turns": 1,
+        "summary": "固定物理ATK700% + 出血10T（每跳ATK600%）。",
+        "verification_status": "已验证",
+        "source": [
+          "Mira"
+        ]
+      },
+      {
+        "id": "blessing_of_the_lake",
+        "sp": 0,
+        "cooldown_turns": 7,
+        "summary": "回复25SP；重置除自身外冷却。",
+        "verification_status": "已验证",
+        "source": [
+          "Mira",
+          "BotAn"
+        ]
+      }
+    ],
+    "action_rules": {
+      "one_skill_per_turn": true,
+      "optional_delay_after_charged": true,
+      "dotgg_entry_always_redeeming_strike": {
+        "claim": "DotGG称出场必放Redeeming Strike",
+        "status": "待验证"
+      }
+    }
+  },
+  "scoring_and_rewards": {
+    "personal_score": {
+      "clear_score": {
+        "statement": "每级+500，Lv15=7500。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "turn_bonus": {
+        "statement": "80-3*(Turn-1)。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "support_bonus": {
+        "statement": "0借+4 / 1借+3 / 2借+0。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "overkill": {
+      "rule": {
+        "statement": "仅Lv15通关记录最后一击溢出伤害作决胜。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn Overkill"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "historical_note": "神ゲー2025曾写Lv10；以2026 BotAn Lv15为准。",
+      "guild_tiebreaker": {
+        "statement": "公会同分：BotAn取Overkill前10人合计；Mira写前3。",
+        "verification_status": "待验证",
+        "source": [
+          "BotAn",
+          "Mira"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "guild_score": {
+      "statement": "成员个人分之和。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "practice": {
+      "statement": "练习不耗借人；练习可解锁最高爆发便于测试。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn"
+      ],
+      "version": "现行（2026-12）"
+    }
+  },
+  "configurable_flags": {
+    "stage02_T1_element_resist_default": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "水火风默认属性抵抗系数（阶段02 T1）",
+      "options": [
+        {
+          "id": "ludens_50",
+          "value": 0.5,
+          "label": "Ludens 50%"
+        },
+        {
+          "id": "gamekee_25",
+          "value": 0.25,
+          "label": "GameKee 实测 25%"
+        }
+      ],
+      "default": "ludens_50",
+      "verification_status": "待验证",
+      "source": [
+        "stage02/damage-model.json#openQuestions.Q1",
+        "stage02-report T1"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "影响属性克制乘区绝对伤害；不改变玩法状态机"
+    },
+    "stage02_T2_rounding_mode": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "伤害逐步取整模式（阶段02 T2）",
+      "options": [
+        {
+          "id": "botan_early_floor",
+          "label": "BotAn：前两步 floor"
+        },
+        {
+          "id": "every_mul_floor",
+          "label": "GameKee：每步抹零"
+        }
+      ],
+      "default": "botan_early_floor",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T2"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "影响伤害个位精度"
+    },
+    "stage02_T3_fixed_vs_energy_guard": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "固定伤害是否被能量防卫挡住（阶段02 T3）",
+      "options": [
+        {
+          "id": "guard_blocks",
+          "label": "防卫可挡（Ludens/BotAn）"
+        },
+        {
+          "id": "fixed_ignores",
+          "label": "固定无视防卫（神ゲー）"
+        }
+      ],
+      "default": "guard_blocks",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T3"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "影响含固定伤害技能与兰斯洛特部分技能结算"
+    },
+    "stage02_T4_dot_uses_current_chain": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "DoT 是否吃当前连锁加伤（阶段02 T4）",
+      "options": [
+        {
+          "id": "yes",
+          "label": "吃"
+        },
+        {
+          "id": "no",
+          "label": "不吃"
+        }
+      ],
+      "default": "no",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T4",
+        "stage01 R60（仅确认DoT不叠连锁）"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "影响跨队残留 DoT 与爆发回合伤害"
+    },
+    "stage02_T7_consumed_damage_zones": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "消耗伤害（Consumed）完整乘区（阶段02 T7）",
+      "options": [
+        {
+          "id": "placeholder_same_as_normal",
+          "label": "暂按普通伤害乘区（占位）"
+        }
+      ],
+      "default": "placeholder_same_as_normal",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T7"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "涉及消耗伤害关键词技能时禁用绝对结论"
+    },
+    "stage02_T8_third_party_absolute_mult": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "第三方计算器绝对倍率对照（阶段02 T8）",
+      "options": [
+        {
+          "id": "ingame_text_priority",
+          "label": "以游戏内技能说明+自建复算为准"
+        }
+      ],
+      "default": "ingame_text_priority",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T8"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "禁止把第三方绝对倍率当定论"
+    },
+    "stage01_T5_weak_point_guaranteed_crit_threshold": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "弱点部位连锁达到阈值后全部位必定致命；阈值已由用户确认为 >3（不是 >=3）",
+      "options": [
+        {
+          "id": "gt_3",
+          "value": 3,
+          "comparator": ">",
+          "label": "连锁 >3（用户确认）"
+        },
+        {
+          "id": "gte_3",
+          "value": 3,
+          "comparator": ">=",
+          "label": "连锁 >=3（GameWith/部分日文旧说，已不采用）"
+        }
+      ],
+      "default": "gt_3",
+      "locked": true,
+      "verification_status": "用户确认",
+      "source": [
+        "stage01 R63",
+        "用户确认 2026-12-16",
+        "TEAM.md T5已按阶段01确认口径固定"
+      ],
+      "version": "现行",
+      "impact": "排轴按必定致命计算；模拟器默认锁定 gt_3，仅调试可切换"
+    },
+    "stage01_T6_same_buff_stack_across_costumes": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "不同服装的同类增益可跨服装叠加（阶段01已用户确认）",
+      "options": [
+        {
+          "id": "stack_across_costumes",
+          "label": "跨服装独立叠加（用户确认）"
+        },
+        {
+          "id": "refresh_only",
+          "label": "仅刷新不叠加（旧争议选项）"
+        }
+      ],
+      "default": "stack_across_costumes",
+      "locked": true,
+      "verification_status": "用户确认",
+      "source": [
+        "TEAM.md T5/T6已按阶段01确认口径固定",
+        "stage03 schema.md"
+      ],
+      "version": "现行",
+      "impact": "多辅助排轴增益乘算"
+    },
+    "gr_start_sp": {
+      "applies_to": [
+        "guild_raid"
+      ],
+      "description": "开场SP",
+      "options": [
+        {
+          "id": "15",
+          "value": 15
+        },
+        {
+          "id": "16",
+          "value": 16
+        },
+        {
+          "id": "from_season"
+        }
+      ],
+      "default": "from_season",
+      "verification_status": "待验证",
+      "source": [
+        "R46"
+      ],
+      "version": "现行",
+      "impact": "首回合窗口"
+    },
+    "gr_per_turn_sp": {
+      "applies_to": [
+        "guild_raid"
+      ],
+      "description": "每回合回复SP",
+      "options": [
+        {
+          "id": "5",
+          "value": 5
+        },
+        {
+          "id": "6",
+          "value": 6
+        },
+        {
+          "id": "from_season"
+        }
+      ],
+      "default": "from_season",
+      "verification_status": "待验证",
+      "source": [
+        "R46"
+      ],
+      "version": "现行",
+      "impact": "SP曲线"
+    },
+    "gr_invasion_phase_enabled": {
+      "applies_to": [
+        "guild_raid"
+      ],
+      "description": "是否仍有侵略防御战",
+      "options": [
+        {
+          "id": "enabled_day1to3"
+        },
+        {
+          "id": "disabled_boss_only_week"
+        },
+        {
+          "id": "from_season_ui"
+        }
+      ],
+      "default": "from_season_ui",
+      "verification_status": "待验证",
+      "source": [
+        "神ゲー",
+        "DotGG",
+        "BotAn未展开"
+      ],
+      "version": "2026-12",
+      "impact": "兰斯洛特强度流程"
+    },
+    "gr_break_skill_queue_behavior": {
+      "applies_to": [
+        "guild_raid"
+      ],
+      "description": "Break技能队列",
+      "options": [
+        {
+          "id": "delay_queue"
+        },
+        {
+          "id": "cancel_reserved"
+        }
+      ],
+      "default": "delay_queue",
+      "verification_status": "待验证",
+      "source": [
+        "BotAn",
+        "Mira",
+        "R77"
+      ],
+      "version": "现行",
+      "impact": "Break后招式预测"
+    },
+    "gr_lancelot_charge_formula": {
+      "applies_to": [
+        "guild_raid"
+      ],
+      "description": "充能公式",
+      "options": [
+        {
+          "id": "chain_and_missing_hp"
+        },
+        {
+          "id": "chain_and_damage_taken"
+        },
+        {
+          "id": "from_ingame_measure"
+        }
+      ],
+      "default": "from_ingame_measure",
+      "verification_status": "待验证",
+      "source": [
+        "Mira",
+        "神ゲー"
+      ],
+      "version": "现行",
+      "impact": "召唤时机"
+    },
+    "gr_lancelot_entry_skill": {
+      "applies_to": [
+        "guild_raid"
+      ],
+      "description": "召唤当回合技能",
+      "options": [
+        {
+          "id": "forced_redeeming_strike"
+        },
+        {
+          "id": "player_choice_with_cd"
+        }
+      ],
+      "default": "player_choice_with_cd",
+      "verification_status": "待验证",
+      "source": [
+        "DotGG",
+        "BotAn",
+        "Mira"
+      ],
+      "version": "现行",
+      "impact": "Break窗口"
+    },
+    "gr_overkill_top_n": {
+      "applies_to": [
+        "guild_raid"
+      ],
+      "description": "公会Overkill取前N",
+      "options": [
+        {
+          "id": "top10",
+          "value": 10
+        },
+        {
+          "id": "top3",
+          "value": 3
+        }
+      ],
+      "default": "top10",
+      "verification_status": "待验证",
+      "source": [
+        "BotAn",
+        "Mira"
+      ],
+      "version": "2026-12",
+      "impact": "仅公会决胜"
+    }
+  },
+  "boss_template_example_structure": {
+    "_comment": "仅结构；禁止编造数值。",
+    "boss_id": "<season_boss_id>",
+    "element": "<fire|water|wind|light|dark|none>",
+    "levels": 15,
+    "grid": {
+      "player": {
+        "rows": 5,
+        "cols": 5
+      },
+      "boss_tiles": []
+    },
+    "sp_rules": {
+      "cap": 30,
+      "start": "FROM_SEASON",
+      "per_turn": "FROM_SEASON"
+    },
+    "skills": {
+      "basic": [
+        {
+          "id": "",
+          "selection_type": "random_from_pool",
+          "ui_display": "random"
+        }
+      ],
+      "conditional": [
+        {
+          "id": "",
+          "selection_type": "conditional_trigger",
+          "ui_display": "trigger"
+        }
+      ],
+      "overdrive": [
+        {
+          "id": "",
+          "unlock_hp_ratio": 0.5
+        }
+      ]
+    },
+    "lancelot_season_mods": {
+      "level_from_invasion": "FROM_GUILD"
+    },
+    "sources": [],
+    "verification_status": "待验证"
+  },
+  "simulator_state_hooks": {
+    "required_state_fields": [
+      "mode=guild_raid",
+      "boss_hp_ratio",
+      "overdrive_active",
+      "skill_selection_observables",
+      "break_turns_remaining",
+      "lancelot_gauge",
+      "lancelot_active_turns_remaining",
+      "lancelot_skill_cooldowns",
+      "borrowed_count",
+      "per_tile_chain",
+      "weak_guaranteed_fatal_active",
+      "sp_cap_30"
+    ],
+    "events": [
+      "on_hp_threshold→overdrive",
+      "on_condition→insert conditional",
+      "on_break→flag queue behavior",
+      "on_lancelot_summon→6T once",
+      "on_clear_lv15→overkill"
+    ]
+  }
+}

@@ -1,0 +1,814 @@
+{
+  "meta": {
+    "mode_id": "fiend_hunter",
+    "mode_names": {
+      "zh_cn": "魔兽追踪",
+      "zh_tw": "魔獸追蹤者",
+      "en": "Fiend Hunter",
+      "ja": "モンスターチェイサー",
+      "ko": "마물 추적자"
+    },
+    "stage": "04",
+    "generated": "2026-12-17",
+    "timezone": "Asia/Shanghai",
+    "status": "提交审核",
+    "isolation": "严禁与 guild_raid 混用规则、字段语义或校验逻辑",
+    "depends_on": {
+      "stage01": "knowledge-base.json",
+      "stage02": "damage-model.json（争议仅开关）",
+      "stage03": "schema 字段风格"
+    }
+  },
+  "schedule": {
+    "cycle": {
+      "statement": "季节性双周内容，与赛季活动对齐；准备期（练习无奖励）+狩猎期（正式挑战）。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn FH 2026-12",
+        "GameWith 2026-12-17"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "settlement": {
+      "statement": "狩猎期最后一日约15:00 UTC进入结算期后不可挑战。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn FH"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "break_return_season": {
+      "statement": "Break/Return Season 与禁卡机制存在；排轴求解一般不建模。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn FH"
+      ],
+      "version": "现行（2026-12）",
+      "notes": "仅元数据"
+    }
+  },
+  "board_and_team": {
+    "player_grid": {
+      "rows": 3,
+      "cols": 4,
+      "max_units_per_team": 5,
+      "coordinate_convention": {
+        "statement": "我方半场3×4；BOSS占敌方若干格；坐标对接阶段03。",
+        "verification_status": "已验证",
+        "source": [
+          "stage01 R11/R14",
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "reposition_each_player_turn": true,
+      "enemy_turn_reposition": {
+        "statement": "敌方回合前不能调整站位。",
+        "verification_status": "用户确认",
+        "source": [
+          "stage01 R04"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "boss_occupation": {
+      "occupies_tiles_on_3x4": true,
+      "tiles_knockback_immune": true,
+      "tiles_silence_immune": true,
+      "rule": {
+        "statement": "不能击退/沉默BOSS部位。",
+        "verification_status": "已验证",
+        "source": [
+          "stage01 R31",
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "teams": {
+      "max_teams": 3,
+      "units_per_team": 5,
+      "order": "Team1→Team2→Team3（仅向前）",
+      "character_uniqueness": {
+        "statement": "同一角色不能跨多队重复编入。",
+        "verification_status": "社区推导",
+        "source": [
+          "BD2DB FRC",
+          "Ludens"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "relay_on_wipe": {
+        "statement": "当前队全灭后下一队接手。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "GameWith",
+          "Ludens"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "manual_team_switch": {
+        "statement": "可主动向前换队；视为外部即死，不重置BOSS技能循环。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "GameKee",
+          "R97"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "boss_skill_cycle_on_switch": {
+        "statement": "换队后BOSS技能循环不重置。",
+        "verification_status": "用户确认",
+        "source": [
+          "stage01 R97"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "boss_skill_cycle_on_nonfinal_wipe": {
+        "statement": "非最终基本技导致的全灭不重置技能循环。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "GameKee"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "borrow_support": {
+        "statement": "魔兽追踪无公会借人。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn对照",
+          "Miraheze仅公会战借人"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "sp": {
+      "pool": "shared_party",
+      "cap_default": {
+        "statement": "默认上限20，除非当期狩猎规则另行规定。",
+        "verification_status": "已验证",
+        "source": [
+          "stage01 R39/R46",
+          "GameWith"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "start_sp": {
+        "statement": "开场SP按当期狩猎规则变化，禁止写死。",
+        "verification_status": "已验证",
+        "source": [
+          "GameWith",
+          "R46"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "per_turn_recovery": {
+        "statement": "每回合回复SP按当期狩猎规则变化。",
+        "verification_status": "已验证",
+        "source": [
+          "GameWith",
+          "R46"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "same_turn_gained_sp_unusable": {
+        "statement": "本回合回复SP不可同回合使用。",
+        "verification_status": "用户确认",
+        "source": [
+          "R41"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "overflow_discarded": {
+        "statement": "超过上限丢失。",
+        "verification_status": "用户确认",
+        "source": [
+          "R45"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "insufficient_sp_becomes_basic_attack": {
+        "statement": "SP不足改普攻。",
+        "verification_status": "已验证",
+        "source": [
+          "R42"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "on_team_switch_sp": {
+        "statement": "换队后SP继承/重置未有权威统一结论。",
+        "verification_status": "待验证",
+        "source": [
+          "gaps.md"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "turns": {
+      "player_first": true,
+      "player_turns_odd": {
+        "statement": "PVE我方奇数回合。",
+        "verification_status": "已验证",
+        "source": [
+          "R01"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "no_death_timer": {
+        "statement": "无死亡时间。",
+        "verification_status": "已验证",
+        "source": [
+          "R90"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "final_basic_ends_run": {
+        "statement": "最终基本技必定全灭，回避/护盾无效。",
+        "verification_status": "已验证",
+        "source": [
+          "R88",
+          "GameWith",
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "cooldown_across_teams": {
+      "statement": "敌方回合计入CD；换下场服装仍继续CD。",
+      "verification_status": "社区推导",
+      "source": [
+        "R52",
+        "FRC"
+      ],
+      "version": "现行（2026-12）"
+    }
+  },
+  "boss_structure": {
+    "multi_part": {
+      "shared_hp_pool": {
+        "statement": "多部位共享总血量通关；命中按格叠连锁。",
+        "verification_status": "社区推导",
+        "source": [
+          "BotAn",
+          "FRC",
+          "R58"
+        ],
+        "version": "现行（2026-12）",
+        "notes": "未见部位独立清空"
+      },
+      "aoe_multi_tile_hits": {
+        "statement": "AOE多格各计命中与连锁。",
+        "verification_status": "已验证",
+        "source": [
+          "R58"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "chain_per_tile": true
+    },
+    "weak_points": {
+      "definition": {
+        "statement": "弱点部位显示WEAK与增伤倍率。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "guaranteed_fatal": {
+        "statement": "弱点部位连锁>3后至敌方回合结束前必定致命，并对全部位生效。",
+        "verification_status": "用户确认",
+        "source": [
+          "R63"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "threshold_comparator": ">",
+      "threshold_value": 3,
+      "applies_to_all_parts_once_triggered": true,
+      "duration": "until_end_of_enemy_turn",
+      "conflicting_sources": [
+        {
+          "claim": "GameWith写3チェイン以上(>=3)",
+          "status": "与用户确认冲突，不采用"
+        }
+      ]
+    },
+    "element_and_resist": {
+      "uses_five_elements": true,
+      "boss_element_per_season": {
+        "statement": "属性每季不同。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "GameWith"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "defense_mr_scale_with_difficulty": {
+        "statement": "HP/ATK/MATK随难度缩放（BotAn双加数公式）。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn Boss Stats"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "control_immunities_default": [
+        "knockback_move",
+        "silence"
+      ],
+      "additional_immunities": {
+        "statement": "其他免疫按当期BOSS配置。",
+        "verification_status": "待验证",
+        "source": [
+          "FRC魔兽免疫"
+        ],
+        "version": "现行（2026-12）"
+      }
+    }
+  },
+  "boss_skills_and_mechanics": {
+    "skill_types": {
+      "basic": {
+        "statement": "基本技能固定顺序（可显示NEXT）。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "conditional": {
+        "statement": "条件技满足条件时插入并推迟基本技；每场/每队次数上限。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "selection_display": {
+        "statement": "魔兽轴以固定+触发为主；勿套用公会战随机/触发UI语义。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn",
+          "对照R96仅公会战"
+        ],
+        "version": "现行（2026-12）"
+      }
+    },
+    "skill_bound_to_body_part": true,
+    "cycle_pointer_persists_across_teams": true,
+    "poise": {
+      "rule": {
+        "statement": "条件降Poise；到0进Guard Down增伤；不改变技能轴；Guard Down跨队保留，Poise跨队不回。",
+        "verification_status": "已验证",
+        "source": [
+          "BotAn Poise"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "carry_guard_down_across_teams": true,
+      "poise_regen_across_teams": false
+    },
+    "field_effect_domain": {
+      "rule": {
+        "statement": "领域全场唯一；施放者下场仍保留；不受驱散/延长等。",
+        "verification_status": "已验证",
+        "source": [
+          "R72",
+          "Ludens",
+          "GameKee"
+        ],
+        "version": "现行（2026-12）"
+      },
+      "cross_team_persist": true
+    },
+    "dot_and_vuln_across_recycle": {
+      "statement": "最终技循环后不清除未到期DoT/易伤；跨队DoT按施加时无buff面板。",
+      "verification_status": "社区推导",
+      "source": [
+        "GameKee#5"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "counterattack_vs_parts": {
+      "statement": "反击通常按头部弱点/易伤结算（小公主例外）。",
+      "verification_status": "社区推导",
+      "source": [
+        "GameKee#8"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "fixed_range_ignores_taunt": {
+      "statement": "固定范围技不受挑衅；BOSS攻击不可回避。",
+      "verification_status": "社区推导",
+      "source": [
+        "R23",
+        "GameKee#6"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "self_debuff_refresh": {
+      "statement": "自身debuff再施只刷新不叠加。",
+      "verification_status": "社区推导",
+      "source": [
+        "GameKee#7"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "no_evade_boss_hits": true
+  },
+  "scoring_and_rewards": {
+    "damage_carryover_clears_lower_stages": {
+      "statement": "总伤可连带通关更低难度。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn",
+        "GameWith"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "best_result_saved": true,
+    "ranking": {
+      "statement": "按最高难度下的最高伤害排名。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn"
+      ],
+      "version": "现行（2026-12）"
+    },
+    "practice_vs_hunting": {
+      "statement": "准备期练习；狩猎期计奖。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn"
+      ],
+      "version": "现行（2026-12）"
+    }
+  },
+  "difficulties": {
+    "stages": [
+      "Easy",
+      "Normal",
+      "Hard",
+      "VeryHard",
+      "Challenge"
+    ],
+    "note": {
+      "statement": "亦有等级段映射；以当期UI为准。",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn",
+        "Ludens"
+      ],
+      "version": "现行（2026-12）"
+    }
+  },
+  "configurable_flags": {
+    "stage02_T1_element_resist_default": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "水火风默认属性抵抗系数（阶段02 T1）",
+      "options": [
+        {
+          "id": "ludens_50",
+          "value": 0.5,
+          "label": "Ludens 50%"
+        },
+        {
+          "id": "gamekee_25",
+          "value": 0.25,
+          "label": "GameKee 实测 25%"
+        }
+      ],
+      "default": "ludens_50",
+      "verification_status": "待验证",
+      "source": [
+        "stage02/damage-model.json#openQuestions.Q1",
+        "stage02-report T1"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "影响属性克制乘区绝对伤害；不改变玩法状态机"
+    },
+    "stage02_T2_rounding_mode": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "伤害逐步取整模式（阶段02 T2）",
+      "options": [
+        {
+          "id": "botan_early_floor",
+          "label": "BotAn：前两步 floor"
+        },
+        {
+          "id": "every_mul_floor",
+          "label": "GameKee：每步抹零"
+        }
+      ],
+      "default": "botan_early_floor",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T2"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "影响伤害个位精度"
+    },
+    "stage02_T3_fixed_vs_energy_guard": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "固定伤害是否被能量防卫挡住（阶段02 T3）",
+      "options": [
+        {
+          "id": "guard_blocks",
+          "label": "防卫可挡（Ludens/BotAn）"
+        },
+        {
+          "id": "fixed_ignores",
+          "label": "固定无视防卫（神ゲー）"
+        }
+      ],
+      "default": "guard_blocks",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T3"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "影响含固定伤害技能与兰斯洛特部分技能结算"
+    },
+    "stage02_T4_dot_uses_current_chain": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "DoT 是否吃当前连锁加伤（阶段02 T4）",
+      "options": [
+        {
+          "id": "yes",
+          "label": "吃"
+        },
+        {
+          "id": "no",
+          "label": "不吃"
+        }
+      ],
+      "default": "no",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T4",
+        "stage01 R60（仅确认DoT不叠连锁）"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "影响跨队残留 DoT 与爆发回合伤害"
+    },
+    "stage02_T7_consumed_damage_zones": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "消耗伤害（Consumed）完整乘区（阶段02 T7）",
+      "options": [
+        {
+          "id": "placeholder_same_as_normal",
+          "label": "暂按普通伤害乘区（占位）"
+        }
+      ],
+      "default": "placeholder_same_as_normal",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T7"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "涉及消耗伤害关键词技能时禁用绝对结论"
+    },
+    "stage02_T8_third_party_absolute_mult": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "第三方计算器绝对倍率对照（阶段02 T8）",
+      "options": [
+        {
+          "id": "ingame_text_priority",
+          "label": "以游戏内技能说明+自建复算为准"
+        }
+      ],
+      "default": "ingame_text_priority",
+      "verification_status": "待验证",
+      "source": [
+        "stage02-report T8"
+      ],
+      "version": "阶段02未裁定",
+      "impact": "禁止把第三方绝对倍率当定论"
+    },
+    "stage01_T5_weak_point_guaranteed_crit_threshold": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "弱点部位连锁达到阈值后全部位必定致命；阈值已由用户确认为 >3（不是 >=3）",
+      "options": [
+        {
+          "id": "gt_3",
+          "value": 3,
+          "comparator": ">",
+          "label": "连锁 >3（用户确认）"
+        },
+        {
+          "id": "gte_3",
+          "value": 3,
+          "comparator": ">=",
+          "label": "连锁 >=3（GameWith/部分日文旧说，已不采用）"
+        }
+      ],
+      "default": "gt_3",
+      "locked": true,
+      "verification_status": "用户确认",
+      "source": [
+        "stage01 R63",
+        "用户确认 2026-12-16",
+        "TEAM.md T5已按阶段01确认口径固定"
+      ],
+      "version": "现行",
+      "impact": "排轴按必定致命计算；模拟器默认锁定 gt_3，仅调试可切换"
+    },
+    "stage01_T6_same_buff_stack_across_costumes": {
+      "applies_to": [
+        "fiend_hunter",
+        "guild_raid"
+      ],
+      "description": "不同服装的同类增益可跨服装叠加（阶段01已用户确认）",
+      "options": [
+        {
+          "id": "stack_across_costumes",
+          "label": "跨服装独立叠加（用户确认）"
+        },
+        {
+          "id": "refresh_only",
+          "label": "仅刷新不叠加（旧争议选项）"
+        }
+      ],
+      "default": "stack_across_costumes",
+      "locked": true,
+      "verification_status": "用户确认",
+      "source": [
+        "TEAM.md T5/T6已按阶段01确认口径固定",
+        "stage03 schema.md"
+      ],
+      "version": "现行",
+      "impact": "多辅助排轴增益乘算"
+    },
+    "fh_sp_on_team_switch": {
+      "applies_to": [
+        "fiend_hunter"
+      ],
+      "description": "换队时SP重置/继承",
+      "options": [
+        {
+          "id": "reset_to_start_sp"
+        },
+        {
+          "id": "inherit_remaining"
+        },
+        {
+          "id": "season_rule"
+        }
+      ],
+      "default": "season_rule",
+      "verification_status": "待验证",
+      "source": [
+        "gaps.md"
+      ],
+      "version": "现行",
+      "impact": "多队SP预算"
+    },
+    "fh_conditional_trigger_scope_default": {
+      "applies_to": [
+        "fiend_hunter"
+      ],
+      "description": "条件技次数范围默认",
+      "options": [
+        {
+          "id": "per_battle"
+        },
+        {
+          "id": "per_team"
+        },
+        {
+          "id": "from_boss_data"
+        }
+      ],
+      "default": "from_boss_data",
+      "verification_status": "已验证",
+      "source": [
+        "BotAn"
+      ],
+      "version": "现行",
+      "impact": "条件技插入"
+    },
+    "fh_shared_hp_model": {
+      "applies_to": [
+        "fiend_hunter"
+      ],
+      "description": "多部位血量建模",
+      "options": [
+        {
+          "id": "shared_pool_part_hitboxes"
+        },
+        {
+          "id": "explicit_part_hp_if_announced"
+        }
+      ],
+      "default": "shared_pool_part_hitboxes",
+      "verification_status": "社区推导",
+      "source": [
+        "BotAn",
+        "FRC"
+      ],
+      "version": "现行",
+      "impact": "通关判定"
+    }
+  },
+  "boss_template_example_structure": {
+    "_comment": "仅结构；禁止编造数值。weak_mult等必须来自当期数据。",
+    "boss_id": "<season_boss_id>",
+    "element": "<fire|water|wind|light|dark|none>",
+    "grid": {
+      "player": {
+        "rows": 3,
+        "cols": 4
+      },
+      "boss_tiles": [
+        {
+          "id": "head",
+          "row": 0,
+          "col": 1,
+          "is_weak": false,
+          "weak_mult": null
+        }
+      ]
+    },
+    "sp_rules": {
+      "cap": 20,
+      "start": "FROM_SEASON_RULE",
+      "per_turn": "FROM_SEASON_RULE"
+    },
+    "skills": {
+      "basic": [
+        {
+          "id": "",
+          "order": 1,
+          "body_part": "head",
+          "is_final_wipe": false
+        }
+      ],
+      "conditional": [
+        {
+          "id": "",
+          "condition": "",
+          "max_triggers": {
+            "scope": "per_battle",
+            "count": 0
+          }
+        }
+      ]
+    },
+    "poise": {
+      "max": "FROM_BOSS",
+      "reduce_condition": "FROM_BOSS",
+      "guard_down_effect": "FROM_BOSS"
+    },
+    "immunities": [],
+    "sources": [],
+    "verification_status": "待验证"
+  },
+  "simulator_state_hooks": {
+    "required_state_fields": [
+      "mode=fiend_hunter",
+      "team_index",
+      "boss_basic_skill_pointer",
+      "conditional_trigger_counts",
+      "poise_value",
+      "guard_down_active",
+      "field_effect",
+      "per_tile_chain",
+      "weak_guaranteed_fatal_active",
+      "sp",
+      "costume_cooldowns_including_bench",
+      "season_sp_rules"
+    ],
+    "events": [
+      "on_team_wipe_or_switch: advance team; DO NOT reset skill pointer",
+      "on_conditional_met: insert & delay basic",
+      "on_final_basic: force wipe end",
+      "on_poise_0: guard_down",
+      "on_player_turn_end: chain clear / fatal window per R63"
+    ]
+  }
+}

@@ -1,0 +1,1474 @@
+{
+  "title": "棕色尘埃2 基础战斗机制知识库（阶段 01 初版）",
+  "generated": "2026-12-16",
+  "stage": "01 基础调研",
+  "status_definition": {
+    "已验证": "官方公告/官方指南/游戏内关键词说明，或两个以上独立近期来源一致且无冲突；本阶段未做游戏内实测",
+    "社区推导": "来自社区整理或由技能文字/数据推断，逻辑合理但缺少官方或多源确认",
+    "待验证": "来源冲突、来源过旧或缺少来源，需要游戏内实测"
+  },
+  "sources": {
+    "S01": {
+      "name": "Ludens Media《棕色塵埃2》戰鬥系統教學",
+      "language": "繁中",
+      "url": "https://www.ludens.com.tw/browndust2-battle-system/",
+      "date": "2026-11-14",
+      "note": "近期社区攻略，覆盖回合、SP、冷却计数、顺序、前置后置、连锁、属性、增减益分类，可信度较高"
+    },
+    "S02": {
+      "name": "BotAn, Brown Dust II: Tactical Compendium — Battle System",
+      "language": "英文",
+      "url": "https://botan14xd.github.io/BD2-Overview/mechanics/battle/",
+      "date": "2026-12-08",
+      "note": "系统性强，含击退、墓碑、顺序调整、服装顺序设定、死亡时间"
+    },
+    "S03": {
+      "name": "BotAn — Damage Formula",
+      "language": "英文",
+      "url": "https://botan14xd.github.io/BD2-Overview/mechanics/damage-formula/",
+      "date": "2026",
+      "note": "伤害乘区，阶段 02 主要参考"
+    },
+    "S04": {
+      "name": "browndust2.wiki 戰鬥攻略",
+      "language": "繁中",
+      "url": "https://browndust2.wiki/zh/guides/combat/",
+      "date": "2026-11-14",
+      "note": "新手向，基础规则与其他来源一致"
+    },
+    "S05": {
+      "name": "神ゲー攻略 戦闘システムの解説",
+      "language": "日文",
+      "url": "https://kamigame.jp/browndust2/page/271646858646915044.html",
+      "date": "2025-06-05",
+      "note": "日文基础说明，含普攻/击退回 SP、墓碑"
+    },
+    "S06": {
+      "name": "GameWith 戦闘システムの解説とコツ",
+      "language": "日文",
+      "url": "https://gamewith.jp/browndust2/522960",
+      "date": "2025-12-17",
+      "note": "含“本回合回复的 SP 不能同回合使用”、外观随最后使用服装"
+    },
+    "S07": {
+      "name": "官方公告 Notice Regarding SP Recovery Effects on Burst Skills（dotgg 转载）",
+      "language": "英文",
+      "url": "https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-notice-regarding-sp-recovery-effects-on-burst-skills/",
+      "date": "2026-07-22",
+      "note": "官方：有益效果先于有害效果发动；繁中版见 https://www.vgover.com/news/226381"
+    },
+    "S08": {
+      "name": "Miraheze Brown Dust 2 Wiki — Keyword",
+      "language": "英文",
+      "url": "https://browndust2.miraheze.org/wiki/Keyword",
+      "date": "现行",
+      "note": "收录游戏内关键词说明原文，接近一手资料，可靠度高"
+    },
+    "S09": {
+      "name": "Miraheze — Costume / Mirror Wars",
+      "language": "英文",
+      "url": "https://browndust2.miraheze.org/wiki/Costume",
+      "date": "现行",
+      "note": "服装、潜力、爆发规则；镜中之战 SP 与先发制人 https://browndust2.miraheze.org/wiki/Mirror_Wars"
+    },
+    "S10": {
+      "name": "gacha.gg — Brown Dust 2 battle mechanics",
+      "language": "英文",
+      "url": "https://www.gacha.gg/brown-dust-2/mechanics",
+      "date": "2026",
+      "note": "SP 数值与 82 条关键词说明，与 Miraheze 基本一致"
+    },
+    "S11": {
+      "name": "BD2 Guide — Damage, Buffs, Chains & Team Building",
+      "language": "英文",
+      "url": "https://browndust2meta.com/guides/damage-and-team-building/",
+      "date": "2026-11-29",
+      "note": "连锁按命中前计算、同类增益相加"
+    },
+    "S12": {
+      "name": "GameKee【萌新必看】游戏机制 副本规则 伤害公式",
+      "language": "简中",
+      "url": "https://www.gamekee.com/zsca2/629407.html",
+      "date": "更新至 2025-09",
+      "note": "细节多（先发制人多服装顺序、召唤物、光环）；提醒简中翻译有误、繁中更准确"
+    },
+    "S13": {
+      "name": "Miraheze — Property",
+      "language": "英文",
+      "url": "https://browndust2.miraheze.org/wiki/Property",
+      "date": "现行",
+      "note": "属性克制与无属性敌人"
+    },
+    "S14": {
+      "name": "Ludens Media 角色養成攻略",
+      "language": "繁中",
+      "url": "https://www.ludens.com.tw/browndust2-growth-guide/",
+      "date": "2026-11-14",
+      "note": "潜力、爆发成长规则与前置效果"
+    },
+    "S15": {
+      "name": "browndust2.wiki 服裝指南",
+      "language": "繁中",
+      "url": "https://browndust2.wiki/guides/costumes/",
+      "date": "2026-11-14",
+      "note": "服装=技能、冷却独立"
+    },
+    "S16": {
+      "name": "官方 Game Guideline（GitBook 英文）Battle / Placement / SP",
+      "language": "英文",
+      "url": "https://browndust2.gitbook.io/guide_en/game-guideline/battle/battle",
+      "date": "约 3～4 年前",
+      "note": "官方但版本旧：进攻回合可预约技能、移动、改顺序；防守回合只能改位置"
+    },
+    "S17": {
+      "name": "나무위키 브라운더스트 2",
+      "language": "韩文",
+      "url": "https://namu.wiki/w/%EB%B8%8C%EB%9D%BC%EC%9A%B4%EB%8D%94%EC%8A%A4%ED%8A%B8%202",
+      "date": "旧版内容",
+      "note": "战斗段与官方 GitBook 相同；SP 写开场 6、每回合 +2，已过时"
+    },
+    "S18": {
+      "name": "官方 Game Guideline（GitBook 英文）Costume",
+      "language": "英文",
+      "url": "https://browndust2.gitbook.io/guide_en/game-guideline/costume/costume",
+      "date": "约 3 年前",
+      "note": "官方：冷却不跨服装"
+    },
+    "S19": {
+      "name": "browndust2.wiki 服裝指南（同上）",
+      "language": "繁中",
+      "url": "https://browndust2.wiki/guides/costumes/",
+      "date": "2026-11-14",
+      "note": "冷却按服装分开计算"
+    },
+    "S20": {
+      "name": "GameWith ノックバック攻撃の活用方法",
+      "language": "日文",
+      "url": "https://gamewith.jp/browndust2/526082",
+      "date": "2026-11-19",
+      "note": "击退方向、冲撞、免疫、SP 回复"
+    },
+    "S21": {
+      "name": "Miraheze — Guild Raid",
+      "language": "英文",
+      "url": "https://browndust2.miraheze.org/wiki/Guild_Raid",
+      "date": "现行",
+      "note": "工会战棋盘、人数、SP 上限、制动"
+    },
+    "S22": {
+      "name": "BotAn — Fiend Hunter",
+      "language": "英文",
+      "url": "https://botan14xd.github.io/BD2-Overview/content/fh/",
+      "date": "2026-12",
+      "note": "魔兽 3×4 战场、3 队、BOSS 技能循环、换队"
+    },
+    "S23": {
+      "name": "BotAn — Guild Raid",
+      "language": "英文",
+      "url": "https://botan14xd.github.io/BD2-Overview/content/raid/",
+      "date": "2026-12",
+      "note": "工会战 BOSS 技能类型、制动、兰斯洛特"
+    },
+    "S24": {
+      "name": "GameWith モンスターチェイサーの攻略と遊び方",
+      "language": "日文",
+      "url": "https://gamewith.jp/browndust2/536781",
+      "date": "2026-12-03",
+      "note": "魔兽 SP 每期变化、3 连锁确定致命、最终攻击必杀、战斗记录/代码"
+    },
+    "S25": {
+      "name": "神ゲー攻略 ギルドレイド / モンスターチェイサー",
+      "language": "日文",
+      "url": "https://kamigame.jp/browndust2/page/333860827557831660.html",
+      "date": "2024～",
+      "note": "3 连锁以上确定致命；工会战 BOSS 从 3 种技能中随机预约"
+    },
+    "S26": {
+      "name": "BD2DB 阵形配比计算器说明（Round 与行动设置）",
+      "language": "繁中",
+      "url": "https://browndust2-db-docs.souseha.com/cn/formation-ratio-calculator/rounds-and-actions",
+      "date": "现行",
+      "note": "第三方排轴计算工具：SP/CD 检查、魔兽自动选技；其冷却只警示不阻止"
+    },
+    "S27": {
+      "name": "BD2DB 阵形配比计算器说明（魔兽技能设置、环境与队伍设置）",
+      "language": "繁中",
+      "url": "https://browndust2-db-docs.souseha.com/cn/formation-ratio-calculator/fiend-skills",
+      "date": "现行",
+      "note": "敌方目标模式、反击默认打头部"
+    },
+    "S28": {
+      "name": "官方 8月27日定期维护内容（巴哈姆特转载）",
+      "language": "繁中",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=76207&snA=10940",
+      "date": "2026-08-25",
+      "note": "官方：爆发改善、爆发重置返还、25 套服装爆发平衡调整"
+    },
+    "S29": {
+      "name": "BotAn — Burst System",
+      "language": "英文",
+      "url": "https://botan14xd.github.io/BD2-Overview/progression/burst/",
+      "date": "2026-12-03",
+      "note": "爆发阶数、累加、战斗中选择、自动爆发"
+    },
+    "S30": {
+      "name": "BD2 Guide — Characters and Costumes",
+      "language": "英文",
+      "url": "https://browndust2meta.com/guides/characters-and-costumes/",
+      "date": "2026-11-30",
+      "note": "角色与服装的归属关系"
+    },
+    "S31": {
+      "name": "已有角色技能数据 character-skills.json（BD2DB 为主，Miraheze 交叉核对）",
+      "language": "简中/繁中/英文",
+      "url": "https://browndust2-db.souseha.com/cn/costumes",
+      "date": "2026-12-16 收集",
+      "note": "仅作上下文参考：冷却值奇偶、持续回合、先发制人服装清单"
+    },
+    "S32": {
+      "name": "Arca Live 코스튬 순서 설정 오류",
+      "language": "韩文",
+      "url": "https://arca.live/b/browndust2/185427799",
+      "date": "2026-10-09",
+      "note": "玩家报告服装顺序设定异常；评论提到顺序设定里可包含爆发"
+    },
+    "S33": {
+      "name": "巴哈姆特【心得】一些遊戲進階機制分享",
+      "language": "繁中",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=76207&snA=4037",
+      "date": "2024-09-04",
+      "note": "技能效果大致按文字顺序，但并非完全如此；持续伤害可致命"
+    },
+    "S34": {
+      "name": "巴哈姆特【攻略】魔獸戰新手入門",
+      "language": "繁中",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=76207&sn=919",
+      "date": "2024-11-15",
+      "note": "弱点部位连续三次受击后必定致命，持续到 BOSS 回合结束"
+    }
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "topic": "回合与先后手",
+      "statement": "战斗为回合制，双方轮流行动。PVE 中我方先手：我方在奇数回合（1、3、5…）行动，敌方在偶数回合行动；我方所有出战角色行动完才进入敌方回合。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S05",
+        "S06"
+      ],
+      "version": "现行（2026-12）",
+      "notes": "镜中之战为进攻方先手、防守方后手（S09）。"
+    },
+    {
+      "id": "R02",
+      "topic": "回合与先后手",
+      "statement": "每个我方回合开始前（战斗准备阶段）可以预约各角色的行动、调整站位和行动顺序；按下「战斗」后该回合自动结算，敌方回合紧接着进行。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S05",
+        "S16"
+      ],
+      "version": "现行",
+      "notes": "官方指南原文：进攻回合可预约技能、移动角色、改变攻击顺序；防守回合只能改变位置（见 R04）。"
+    },
+    {
+      "id": "R03",
+      "topic": "回合与先后手",
+      "statement": "没有速度属性或行动条；可以暂停并从上一回合重来（救赎之塔除外）。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S05",
+        "S15"
+      ],
+      "version": "现行",
+      "notes": "不存在按速度插队的情况。"
+    },
+    {
+      "id": "R04",
+      "topic": "回合与先后手",
+      "statement": "敌方回合前不能调整站位。",
+      "status": "用户确认",
+      "sources": [
+        "S16",
+        "S17",
+        "用户确认"
+      ],
+      "version": "官方指南约 3～4 年前版本",
+      "notes": "2026-12-16 用户确认：不能调整位置。此前早期官方指南写“防守回合只能改变位置”，以用户确认覆盖该说法。原状态：待验证。"
+    },
+    {
+      "id": "R05",
+      "topic": "回合与先后手",
+      "statement": "只有第 1 回合可以更换场上角色；从第 3 回合起不能更换（救赎之塔除外）。",
+      "status": "社区推导",
+      "sources": [
+        "S02",
+        "S05"
+      ],
+      "version": "现行",
+      "notes": "BotAn 写“第 3 回合起不能更换”；GameWith 写更换出战角色“仅第 1 回合可选择”。"
+    },
+    {
+      "id": "R06",
+      "topic": "行动顺序与调整",
+      "statement": "我方内部行动顺序 = 战斗画面队伍列表从上到下（从前到后），可在回合开始前拖动调整。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S02",
+        "S05",
+        "S06",
+        "S16"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R07",
+      "topic": "行动顺序与调整",
+      "statement": "调整顺序有两种模式：插入（把角色插到目标之前或之后）与交换（两个角色互换位置）。",
+      "status": "社区推导",
+      "sources": [
+        "S02",
+        "S05"
+      ],
+      "version": "现行",
+      "notes": "只影响操作方式。"
+    },
+    {
+      "id": "R08",
+      "topic": "行动顺序与调整",
+      "statement": "常见排法：增益辅助 → 施加脆弱/减防的角色 → 输出；多段铺连锁的角色排在收尾输出之前。部分条件型辅助需要单独微调顺序。",
+      "status": "社区推导",
+      "sources": [
+        "S01",
+        "S02",
+        "S11"
+      ],
+      "version": "现行",
+      "notes": "经验原则，不是游戏规则；最优顺序以模拟结果为准。"
+    },
+    {
+      "id": "R09",
+      "topic": "行动顺序与调整",
+      "statement": "“下一名攻击的友军”指行动顺序中紧接在施放者之后的 1 名友军；若施放者已是最后一位，则指向行动顺序第一位的友军。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "例：海伦娜 客栈晴晖给下一名攻击的友军施加增强，并使其所有冷却中的服装冷却减少 2。"
+    },
+    {
+      "id": "R10",
+      "topic": "行动顺序与调整",
+      "statement": "召唤物与我方角色一样占据行动顺序中的位置，可以移动、普攻回 SP、吃增益减益；被召唤的那一回合不能行动，以先发制人召唤则可以。",
+      "status": "社区推导",
+      "sources": [
+        "S12",
+        "S01"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R11",
+      "topic": "站位与棋盘",
+      "statement": "一般战斗（主线、恶魔城等）：我方半场为 3×4 棋盘，最多 5 人；敌方半场镜像。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S04"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R12",
+      "topic": "站位与棋盘",
+      "statement": "技能没有自由选点：范围是以主目标为中心的固定图案，主目标由目标类型决定。主目标是技能范围中心的那一格。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S04",
+        "S08"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R13",
+      "topic": "站位与棋盘",
+      "statement": "每个我方回合开始前可以把角色拖到任意空格重新站位。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S04",
+        "S16"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R14",
+      "topic": "站位与棋盘",
+      "statement": "模式差异：工会战为 5×5 棋盘、最多 7 人；魔兽追踪者的 BOSS 占据 3×4 战场上的若干格，每队 5 人、最多 3 队；黄金竞技场棋盘随赛季变化。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "version": "现行",
+      "notes": "玩法细节属于阶段 04。"
+    },
+    {
+      "id": "R15",
+      "topic": "站位与棋盘",
+      "statement": "“无法部署”效果：持续期间指定格子不能放置角色，该格也不能被击退或冲撞。",
+      "status": "已验证",
+      "sources": [
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "游戏内关键词说明。"
+    },
+    {
+      "id": "R16",
+      "topic": "攻击范围与目标选择",
+      "statement": "主目标判定有两种：最前方（同列最近的敌人）与跳过（越过第一个打第二个；该列只有一个敌人时打它）。普攻与击退使用同一目标类型。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S02",
+        "S05",
+        "S20"
+      ],
+      "version": "现行",
+      "notes": "已有技能数据：角色层面目标类型 直击（最前方）56 个、过人（跳过）32 个；服装技能另有“自己”“我方”“战场”等目标。"
+    },
+    {
+      "id": "R17",
+      "topic": "攻击范围与目标选择",
+      "statement": "同列没有敌人时，优先选择角色右侧的列；右侧也没有时再选左侧的列。",
+      "status": "社区推导",
+      "sources": [
+        "S02",
+        "S06",
+        "S01"
+      ],
+      "version": "现行",
+      "notes": "Ludens 只写“同一排没有敌人时会攻击下一排”；GameWith 写“第 3 列没有敌人时攻击第 1 列”，与 BotAn 一致。"
+    },
+    {
+      "id": "R18",
+      "topic": "攻击范围与目标选择",
+      "statement": "范围图示上打勾的格子是主要目标，其余是次要目标；次要目标不包含主目标。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S12",
+        "S08",
+        "S27"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R19",
+      "topic": "攻击范围与目标选择",
+      "statement": "挑衅：使对方优先攻击带挑衅的目标，无视原本的最前方/跳过判定。多名目标同时挑衅时，行动顺序靠前的优先被攻击。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S08",
+        "S10",
+        "S01"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R20",
+      "topic": "攻击范围与目标选择",
+      "statement": "集中攻击：对方集中攻击带该效果的目标，优先级高于挑衅；多个集中攻击目标时，行动顺序靠前的优先。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10",
+        "S02"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R21",
+      "topic": "攻击范围与目标选择",
+      "statement": "回避目标（Target Avoidance）：生效期间不会成为对方的主目标，除非没有其他可选目标；挑衅和集中攻击的优先级高于回避目标。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10",
+        "S02",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": "GameKee 补充：施加回避目标时身上已有集中攻击或挑衅的，仍会被攻击。"
+    },
+    {
+      "id": "R22",
+      "topic": "攻击范围与目标选择",
+      "statement": "回避（Evasion）：成功回避时无视该次攻击的全部伤害与附带效果（包括驱散、击退推动）；自爆攻击和反击无法回避。“标记”可无视目标的回避。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S01",
+        "S02",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": "回避次数未用完时再次施加只补满次数、不叠加（S12）。"
+    },
+    {
+      "id": "R23",
+      "topic": "攻击范围与目标选择",
+      "statement": "BOSS 的固定范围攻击不以角色为目标，不受挑衅影响；魔兽/工会战 BOSS 的攻击无法回避。",
+      "status": "社区推导",
+      "sources": [
+        "S24",
+        "S23",
+        "S25"
+      ],
+      "version": "现行",
+      "notes": "属于 BOSS 机制，阶段 04 展开。"
+    },
+    {
+      "id": "R24",
+      "topic": "攻击范围与目标选择",
+      "statement": "敌方技能的目标模式除“主目标（最前方/跳过）”外，还有“固定目标”（指定格子）和“全体”。",
+      "status": "社区推导",
+      "sources": [
+        "S27"
+      ],
+      "version": "现行",
+      "notes": "来自 BD2DB 阵形配比计算器的技能编辑说明。"
+    },
+    {
+      "id": "R25",
+      "topic": "三种行动",
+      "statement": "每个角色每回合执行三种行动之一：普通攻击、击退、服装技能。",
+      "status": "已验证",
+      "sources": [
+        "S04",
+        "S02"
+      ],
+      "version": "现行",
+      "notes": "BD2DB 阵形配比计算器另有“待机”选项（S26），游戏内是否有独立待机行动待确认。"
+    },
+    {
+      "id": "R26",
+      "topic": "三种行动",
+      "statement": "普通攻击：默认行动，回复 1 SP，并对命中的格子叠 1 层连锁。",
+      "status": "已验证",
+      "sources": [
+        "S05",
+        "S06",
+        "S04",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R27",
+      "topic": "三种行动",
+      "statement": "击退：把目标推向该角色固定的方向，通常推 1 格、针对 1 个敌人；部分服装技能也能击退，且推得更远或命中更多目标。同一角色的所有服装共用同一击退方向和普攻。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S01",
+        "S09",
+        "S20"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R28",
+      "topic": "三种行动",
+      "statement": "击退对主目标固定造成 1 点伤害（不受增益影响），给主目标叠连锁，并回复 SP。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S05",
+        "S10",
+        "S20"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R29",
+      "topic": "三种行动",
+      "statement": "击退的目标格被敌人或墓碑占据时，目标不移动，但被撞到的敌人受到冲撞伤害（基础击退为被推者最大生命力的 25%）；目标格在棋盘外时无效。",
+      "status": "社区推导",
+      "sources": [
+        "S02",
+        "S20"
+      ],
+      "version": "现行",
+      "notes": "GameWith 表述为被推的敌人回到原位。"
+    },
+    {
+      "id": "R30",
+      "topic": "三种行动",
+      "statement": "击退的推动可被回避；冲撞伤害不可回避。被撞到的敌人不会叠连锁。",
+      "status": "社区推导",
+      "sources": [
+        "S01",
+        "S02",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R31",
+      "topic": "三种行动",
+      "statement": "魔兽追踪者/工会战中不能击退（移动）BOSS 部位；BOSS 部位也不能被沉默。部分敌人有击退免疫。",
+      "status": "已验证",
+      "sources": [
+        "S02",
+        "S22",
+        "S23"
+      ],
+      "version": "现行",
+      "notes": "GameWith 称对击退免疫的敌人，击退的 SP 回复仍然有效。"
+    },
+    {
+      "id": "R32",
+      "topic": "三种行动",
+      "statement": "服装技能：消耗 SP，使用后该服装进入冷却。",
+      "status": "已验证",
+      "sources": [
+        "S04",
+        "S09",
+        "S02"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R33",
+      "topic": "服装切换与冷却独立",
+      "statement": "同一角色的每套服装是一个独立技能，有自己的 SP、冷却、范围；战斗中可以切换服装使用另一个技能。",
+      "status": "已验证",
+      "sources": [
+        "S09",
+        "S19",
+        "S18",
+        "S05"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R34",
+      "topic": "服装切换与冷却独立",
+      "statement": "冷却按服装分别计算，一套服装的冷却不影响同角色的其他服装。",
+      "status": "已验证",
+      "sources": [
+        "S18",
+        "S19"
+      ],
+      "version": "现行",
+      "notes": "官方英文指南：Cool-down times do not apply across different costumes。"
+    },
+    {
+      "id": "R35",
+      "topic": "服装切换与冷却独立",
+      "statement": "切换服装不改变角色本身的等级与装备；服装强化、技能潜力、爆发按服装分别计算。",
+      "status": "社区推导",
+      "sources": [
+        "S30",
+        "S09"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R36",
+      "topic": "服装切换与冷却独立",
+      "statement": "战斗中角色外观为最后一次发动技能的服装；开战时的外观在编成画面设定。",
+      "status": "社区推导",
+      "sources": [
+        "S05"
+      ],
+      "version": "现行",
+      "notes": "仅外观。"
+    },
+    {
+      "id": "R37",
+      "topic": "服装切换与冷却独立",
+      "statement": "服装强化 +0～+5 可能改变倍率、SP 消耗、冷却或追加效果。",
+      "status": "已验证",
+      "sources": [
+        "S09",
+        "S14"
+      ],
+      "version": "现行",
+      "notes": "已有数据：193 套服装的冷却在各强化等级均为奇数（1/3/5/7/9，个别 15、17）。"
+    },
+    {
+      "id": "R38",
+      "topic": "SP",
+      "statement": "SP 全队共享，用于施放服装技能。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S10",
+        "S16"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R39",
+      "topic": "SP",
+      "statement": "一般战斗 SP 上限 20；主线开场 15；其他内容的开场 SP 视关卡而定。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S10",
+        "S05"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R40",
+      "topic": "SP",
+      "statement": "SP 来源：开场 SP、每回合结束时按内容回复的 SP、普攻与击退、回 SP 技能。官方说明：每个进攻或防守回合结束时获得额外 SP。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10",
+        "S05",
+        "S16"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R41",
+      "topic": "SP",
+      "statement": "本回合内通过普攻、击退或技能回复的 SP，不能在同一回合使用，要到下一回合才可用。",
+      "status": "用户确认",
+      "sources": [
+        "S06",
+        "S10",
+        "用户确认"
+      ],
+      "version": "GameWith 2025-12 更新",
+      "notes": "2026-12-16 用户确认：本回合回复的 SP 不能在同一回合使用。与 GameWith 说法一致。原状态：待验证。"
+    },
+    {
+      "id": "R42",
+      "topic": "SP",
+      "statement": "SP 不足时，该角色改为普通攻击。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S09"
+      ],
+      "version": "现行",
+      "notes": "镜中之战说明：预约技能 SP 不足时改为普攻（S09）。"
+    },
+    {
+      "id": "R43",
+      "topic": "SP",
+      "statement": "SP 消耗减少最低把消耗降到 0；SP 消耗增减不影响爆发的额外 SP。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "GameKee 另称“SP 消耗减少”在释放的那一回合不生效（S12），语义不清，待验证。"
+    },
+    {
+      "id": "R44",
+      "topic": "SP",
+      "statement": "暴走：消耗所有剩余 SP 强化威力；多人同时暴走时剩余 SP 归行动顺序最前者；技能发动前死亡不返还 SP。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R45",
+      "topic": "SP",
+      "statement": "SP 超过上限的部分会丢失。",
+      "status": "用户确认",
+      "sources": [
+        "用户确认"
+      ],
+      "version": "—",
+      "notes": "2026-12-16 用户确认：超过上限的 SP 会丢失。原状态：待验证。"
+    },
+    {
+      "id": "R46",
+      "topic": "SP",
+      "statement": "模式差异：工会战 SP 上限 30；魔兽追踪者与工会战的开场 SP、每回合回复 SP 可能每期不同。镜中之战：攻方开场 5、守方 6，每回合双方各回 6。",
+      "status": "已验证",
+      "sources": [
+        "S21",
+        "S24",
+        "S01",
+        "S09",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "工会战开场/回复具体数值来源不一，留到阶段 04。namu.wiki 与官方 GitBook 早期写开场 6、每回合 +2，属旧数值。"
+    },
+    {
+      "id": "R47",
+      "topic": "CD 与持续时间的回合计算",
+      "statement": "技能说明中的“N 回合”“每回合”把敌方回合也算进去。例：第 1 回合施放冷却 3 的技能，第 2、3 回合冷却中，第 5 回合可再次施放。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": "推论：第 t 回合施放、冷却 c → 下次可在第 t+c+1 回合使用；c 为奇数时仍落在我方回合。与已有数据中冷却全为奇数一致。"
+    },
+    {
+      "id": "R48",
+      "topic": "CD 与持续时间的回合计算",
+      "statement": "持续时间同样含敌方回合。例：第 1 回合施放“持续 4 回合”，持续到第 4 回合（敌方回合）敌方行动完结束，覆盖我方第 1、3 回合。",
+      "status": "已验证",
+      "sources": [
+        "S01"
+      ],
+      "version": "现行",
+      "notes": "推论：第 t 回合施加、持续 d → 覆盖到第 t+d−1 回合结束。"
+    },
+    {
+      "id": "R49",
+      "topic": "CD 与持续时间的回合计算",
+      "statement": "“1 回合内”的自身增益（如流浪猫鲁、和善女仆安娜塔西亚）写在攻击之前，只对本次行动有效。",
+      "status": "社区推导",
+      "sources": [
+        "S31"
+      ],
+      "version": "现行",
+      "notes": "由技能文字推断。"
+    },
+    {
+      "id": "R50",
+      "topic": "CD 与持续时间的回合计算",
+      "statement": "“每回合恢复/持续伤害”在我方与敌方回合结束、所有角色行动完后结算；持续伤害与回合恢复按施加先后结算。持续伤害可以致命。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S08",
+        "S12",
+        "S33"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R51",
+      "topic": "CD 与持续时间的回合计算",
+      "statement": "潜力或强化减少冷却时，一次减少 2 或 4 回合，相当于提前我方一整轮或两整轮。",
+      "status": "已验证",
+      "sources": [
+        "S01"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R52",
+      "topic": "CD 与持续时间的回合计算",
+      "statement": "敌方回合计入冷却；魔兽追踪者中换下场的服装仍继续计算冷却。",
+      "status": "社区推导",
+      "sources": [
+        "S26"
+      ],
+      "version": "现行",
+      "notes": "来自 BD2DB 阵形配比计算器说明。"
+    },
+    {
+      "id": "R53",
+      "topic": "CD 与持续时间的回合计算",
+      "statement": "变身期间，技能的 SP 消耗与冷却降为 0；变身不能被解除效果取消。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R54",
+      "topic": "服装顺序设定",
+      "statement": "“服装顺序设定”可为每个角色预先设定最多 10 次行动使用的服装、普攻或击退，可循环；设定会覆盖手动选择，但 SP 不足或冷却中时不发动。",
+      "status": "社区推导",
+      "sources": [
+        "S02"
+      ],
+      "version": "现行",
+      "notes": "镜中之战可把爆发写入服装顺序设定（S09）。2026-10 有玩家报告该功能异常（S32）。"
+    },
+    {
+      "id": "R55",
+      "topic": "先发制人",
+      "statement": "先发制人技能在战斗开始前发动，同样消耗 SP、有冷却；多个角色都有先发制人时按队伍行动顺序发动。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S12",
+        "S08"
+      ],
+      "version": "现行",
+      "notes": "镜中之战双方的先发制人都在第 1 回合前发动（S09）。"
+    },
+    {
+      "id": "R56",
+      "topic": "先发制人",
+      "statement": "同一角色有多套服装勾选先发制人时，顺序为：①当前穿着的服装 ②强化阶段高的服装 ③先上线的服装。",
+      "status": "社区推导",
+      "sources": [
+        "S12"
+      ],
+      "version": "2024～2025",
+      "notes": "单一来源。"
+    },
+    {
+      "id": "R57",
+      "topic": "先发制人",
+      "statement": "先发制人发动后，该服装会进入冷却，第 1 回合不能再次使用该服装技能。",
+      "status": "用户确认",
+      "sources": [
+        "用户确认"
+      ],
+      "version": "—",
+      "notes": "2026-12-16 用户确认：先发制人发动后会进冷却。原状态：待验证。已有数据中的先发制人服装：拉德尔 暗黑骑士、黛安娜 魔法匠心、格兰希特 回归偶像、格兰希特 虚无之星、墨菲亚 海滨度假、奥利维耶 使徒。"
+    },
+    {
+      "id": "R58",
+      "topic": "连锁",
+      "statement": "每命中敌方格子一次叠 1 层连锁；多段攻击每段各叠 1 层。命中时按该格已有的连锁数加伤，每层 +10%；本次命中新叠的连锁只对之后的命中生效。连锁按格子（部位）分别计算。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S02",
+        "S08",
+        "S11",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R59",
+      "topic": "连锁",
+      "statement": "连锁在我方回合结束时归零，敌方回合没有连锁；一般战斗连锁上限 100（末日之书除外）。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S12",
+        "S02",
+        "S08"
+      ],
+      "version": "现行",
+      "notes": "BotAn：连锁持续 1 回合后重置，黄金竞技场部分赛季除外。"
+    },
+    {
+      "id": "R60",
+      "topic": "连锁",
+      "statement": "反击和持续伤害不叠连锁；反击不吃连锁加伤。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S01",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R61",
+      "topic": "连锁",
+      "statement": "连锁强化：每次攻击额外多叠连锁，每个 +1；连锁弱化：被攻击叠连锁时额外多叠；连锁伤害增加：提高每层加伤；连锁维持：回合结束重置时保留指定数量；连锁限制：限制该目标攻击时可用的连锁上限。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S02",
+        "S12",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "数值属于阶段 02/03。"
+    },
+    {
+      "id": "R62",
+      "topic": "连锁",
+      "statement": "部分服装按连锁数触发条件（≤5、≥10、为 3 的倍数等）；判定时点有的看攻击前、有的看攻击后的连锁。",
+      "status": "社区推导",
+      "sources": [
+        "S12",
+        "S03"
+      ],
+      "version": "现行",
+      "notes": "逐个服装的判定时点属于阶段 03。"
+    },
+    {
+      "id": "R63",
+      "topic": "连锁",
+      "statement": "模式差异：魔兽追踪者与工会战中，弱点部位连锁大于 3 后，到敌方回合结束前必定致命，并对所有部位生效。排轴按必定致命计算。",
+      "status": "用户确认",
+      "sources": [
+        "S24",
+        "S25",
+        "S34",
+        "用户确认"
+      ],
+      "version": "2024-03-14 更新加入",
+      "notes": "2026-12-16 用户确认：阈值是大于 3，不是大于等于 3。用户还说“这部分可以通过反复尝试来达成必定暴击，按照必定暴击来计算”。2026-12-16 用户补充确认：必定致命生效后对所有部位生效。原状态：社区推导。"
+    },
+    {
+      "id": "R64",
+      "topic": "属性克制",
+      "statement": "属性有火、水、风、光、暗五种。水克火、火克风、风克水；光与暗互克。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S13",
+        "S11",
+        "S06"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R65",
+      "topic": "属性克制",
+      "statement": "只有攻击被克制的属性时，攻击方的属性伤害才生效（50% 属性伤害 → 1.5 倍）。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S08",
+        "S11"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R66",
+      "topic": "属性克制",
+      "statement": "水、火、风角色对被克制自己的属性有属性抵抗（Ludens：50%）；光、暗的属性抵抗始终为 0%。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S13"
+      ],
+      "version": "现行",
+      "notes": "数值属于阶段 02。"
+    },
+    {
+      "id": "R67",
+      "topic": "属性克制",
+      "statement": "少数敌人为无属性：不对任何属性造成属性伤害，也不抵抗或额外承受任何属性的伤害。",
+      "status": "已验证",
+      "sources": [
+        "S13"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R68",
+      "topic": "增减益分类与叠加",
+      "statement": "同一套服装的效果未结束就再次施放：只刷新持续时间，不叠加；写有“赋予叠加”的效果才能叠加。增益、减益、持续伤害都适用。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S12",
+        "用户确认"
+      ],
+      "version": "现行",
+      "notes": "2026-12-16 用户确认：不同服装施加的同类增益可以叠加。同一套服装重复施放仍只刷新、不叠加，除非写有“赋予叠加”。"
+    },
+    {
+      "id": "R69",
+      "topic": "增减益分类与叠加",
+      "statement": "赋予叠加的效果，强度以最近一次施加的数值为准。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R70",
+      "topic": "增减益分类与叠加",
+      "statement": "能力值强化：直接提升面板（生命力、攻击力、魔法力、防御力、魔法抵抗、致命率、致命伤害、属性伤害、属性抵抗）；“解除能力值强化”只解除这一类。对应减益称能力值弱化。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S08",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R71",
+      "topic": "增减益分类与叠加",
+      "statement": "增强：施加在攻击方，“造成的伤害增加 X%”。脆弱：施加在受击方，“受到的伤害增加 X%”，分通用、物理、魔法、属性、召唤物、持续伤害等子类。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "乘区关系属于阶段 02。"
+    },
+    {
+      "id": "R72",
+      "topic": "增减益分类与叠加",
+      "statement": "领域：全场只能存在一个，后施放的替换先施放的；施放者倒下或被换下后领域仍存在；不受增益/减益数量、延长、解除类效果影响。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "魔兽多队接力常利用“施放者下场后领域保留”。"
+    },
+    {
+      "id": "R73",
+      "topic": "增减益分类与叠加",
+      "statement": "光环：只有范围内友军受益，离开范围即失效；施放者阵亡则消失；不能被解除；增益延长无法延长光环；要解除需针对施放者。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S08",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R74",
+      "topic": "增减益分类与叠加",
+      "statement": "压力：降低能力值强化类效果的效率（20% 压力使 200% 攻击提升变为 160%）。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10",
+        "S03"
+      ],
+      "version": "现行",
+      "notes": "主要见于末日之书、恶魔城；魔兽/工会战是否出现按当期 BOSS 确认。"
+    },
+    {
+      "id": "R75",
+      "topic": "增减益分类与叠加",
+      "statement": "防护罩（减伤）：多个减伤来源相乘。能量防卫（护盾）：受伤时先扣护盾，多个护盾按施加顺序消耗。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S08",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": "数值细节属于阶段 02。"
+    },
+    {
+      "id": "R76",
+      "topic": "增减益分类与叠加",
+      "statement": "延长：延长生效中的增益/减益持续时间；不能增加按次数计算的效果次数，不能延长制动。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R77",
+      "topic": "增减益分类与叠加",
+      "statement": "制动：取消已预约技能，期间不能行动。沉默：不能预约技能，已预约技能被取消并返还 SP。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "工会战 BOSS 被制动时技能不跳过而是延后（S23），阶段 04 展开。"
+    },
+    {
+      "id": "R78",
+      "topic": "增减益分类与叠加",
+      "statement": "解除/吸收类效果对光环、领域、免疫、死亡时间等的作用范围各不相同；技能免疫施加时会移除目标身上的同类效果。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10"
+      ],
+      "version": "现行",
+      "notes": "排除清单见游戏内关键词说明。"
+    },
+    {
+      "id": "R79",
+      "topic": "技能内效果先后",
+      "statement": "一个技能的多个效果一般按说明文字的先后顺序发动：减防/减抗写在伤害前为前置（第一段即可受益），写在伤害后为后置（只对后续段和之后行动的队友有效）。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S12",
+        "用户确认"
+      ],
+      "version": "现行",
+      "notes": "2026-12-16 用户确认：技能内多个效果的先后以官方为准。官方规则见 R81：有益效果先于有害效果。文字顺序与官方性质顺序冲突时，以官方为准。"
+    },
+    {
+      "id": "R80",
+      "topic": "技能内效果先后",
+      "statement": "技能潜力与爆发追加的效果默认后置；标有【前置效果】的先于基本效果发动。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S14"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R81",
+      "topic": "技能内效果先后",
+      "statement": "按效果性质：有益效果优先于有害效果发动，有害效果在所有效果之后发动。",
+      "status": "用户确认",
+      "sources": [
+        "S07",
+        "用户确认"
+      ],
+      "version": "官方 2026-07-22 公告",
+      "notes": "官方 2026-07-22 公告，依据游戏内“技能效果顺序指南”。2026-12-16 用户确认：效果顺序以官方为准，即有益效果先于有害效果。优先效果：针对友方时先于普通友方效果，针对敌方时先于普通敌方效果（S10）。"
+    },
+    {
+      "id": "R82",
+      "topic": "技能内效果先后",
+      "statement": "“受击后生效”的效果（反击、部分增伤）需要受击后仍存活才生效。",
+      "status": "社区推导",
+      "sources": [
+        "S12"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R83",
+      "topic": "死亡/墓碑/复活/忍耐",
+      "statement": "生命力为 0 时战斗不能，之后不能参战；阵亡位置留下墓碑，墓碑不能被击退，会阻挡击退推动。",
+      "status": "已验证",
+      "sources": [
+        "S05",
+        "S02"
+      ],
+      "version": "现行",
+      "notes": "神ゲー攻略：墓所在的格子不能移动进入。"
+    },
+    {
+      "id": "R84",
+      "topic": "死亡/墓碑/复活/忍耐",
+      "statement": "只有开场就在场上的单位留下墓碑；召唤物死亡不留墓碑。自爆或被反击致死时，墓碑出现在该角色行动前的位置。",
+      "status": "社区推导",
+      "sources": [
+        "S02",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R85",
+      "topic": "死亡/墓碑/复活/忍耐",
+      "statement": "复活：被击杀后复活；复活时身上所有生效中的效果消失。",
+      "status": "已验证",
+      "sources": [
+        "S08",
+        "S10",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": "例：克蕾西亚 爱丽丝复活后获得 2 回合挑衅；马莫尼勒 奇迹圣诞复活后获得防护罩。"
+    },
+    {
+      "id": "R86",
+      "topic": "死亡/墓碑/复活/忍耐",
+      "statement": "忍耐：生命力不会低于 1。",
+      "status": "已验证",
+      "sources": [
+        "S10"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R87",
+      "topic": "死亡/墓碑/复活/忍耐",
+      "statement": "召唤物继承召唤者战斗开始前的属性，不继承增益减益；召唤者被更换、解除或死亡时，召唤物一并解除或死亡。",
+      "status": "社区推导",
+      "sources": [
+        "S12"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R88",
+      "topic": "死亡/墓碑/复活/忍耐",
+      "statement": "模式差异：魔兽追踪者 BOSS 的最后一个基本技能必定使我方全灭，回避或护盾无法存活。",
+      "status": "已验证",
+      "sources": [
+        "S24",
+        "S22",
+        "S12"
+      ],
+      "version": "现行",
+      "notes": "阶段 04 展开。"
+    },
+    {
+      "id": "R89",
+      "topic": "死亡时间",
+      "statement": "主线、活动、镜中之战、恶魔城：第 10 回合后（第 11 回合起）进入死亡时间；每 2 回合，场上单位攻击力/魔法力 +100%、防御/魔抗 −100%、受到伤害 +50%，可无限叠加。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R90",
+      "topic": "死亡时间",
+      "statement": "魔兽追踪者与工会战没有死亡时间。",
+      "status": "已验证",
+      "sources": [
+        "S02"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R91",
+      "topic": "爆发",
+      "statement": "爆发于 2026-05-06 维护上线，是服装成长系统：额外消耗 SP 换取强化版技能。每套服装最多 3 阶，效果与额外 SP 逐阶累加。",
+      "status": "已验证",
+      "sources": [
+        "S09",
+        "S29",
+        "S14"
+      ],
+      "version": "2026-05 起",
+      "notes": ""
+    },
+    {
+      "id": "R92",
+      "topic": "爆发",
+      "statement": "每次使用技能时都可以自由选择爆发阶段（不用、1、2、3 阶）；额外 SP 不足时不能开爆发。",
+      "status": "已验证",
+      "sources": [
+        "S09",
+        "S29"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R93",
+      "topic": "爆发",
+      "statement": "自动爆发优先保证服装技能本身：SP 不足以同时支付技能与爆发时只放技能；多个爆发按行动顺序优先。",
+      "status": "社区推导",
+      "sources": [
+        "S02",
+        "S29"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R94",
+      "topic": "爆发",
+      "statement": "2026-08-27 维护改善爆发系统：爆发可改变攻击次数、范围等；同时重置并返还所有爆发阶段；调整了 25 套服装的爆发。",
+      "status": "已验证",
+      "sources": [
+        "S28"
+      ],
+      "version": "2026-08-27 起",
+      "notes": "2026-08-27 之前的爆发资料可能已失效，以当前游戏内为准。"
+    },
+    {
+      "id": "R95",
+      "topic": "爆发",
+      "statement": "爆发追加效果默认后置，标【前置效果】者先发动。",
+      "status": "已验证",
+      "sources": [
+        "S01",
+        "S14"
+      ],
+      "version": "现行",
+      "notes": ""
+    },
+    {
+      "id": "R96",
+      "topic": "玩法：工会战",
+      "statement": "工会战 BOSS 技能会显示该技能是随机还是触发，不以“全部固定顺序”或“全部随机预约”一概而论。",
+      "status": "用户确认",
+      "sources": [
+        "用户确认"
+      ],
+      "version": "现行",
+      "notes": "2026-12-16 用户确认。完整玩法模型仍属阶段 04。"
+    },
+    {
+      "id": "R97",
+      "topic": "玩法：魔兽追踪者",
+      "statement": "魔兽追踪者换队后，BOSS 技能循环不会重置。",
+      "status": "用户确认",
+      "sources": [
+        "用户确认"
+      ],
+      "version": "现行",
+      "notes": "2026-12-16 用户确认。完整玩法模型仍属阶段 04。"
+    }
+  ],
+  "user_confirmations": {
+    "date": "2026-12-16",
+    "note": "用户对阶段 01 争议项给出确认。状态“用户确认”表示用户本人核定，优先于资料标注。"
+  }
+}
